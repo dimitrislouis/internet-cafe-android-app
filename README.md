@@ -84,5 +84,5 @@ mvnw umlet:convert
    - Το ηλεκτρονικό πορτοφόλι του χρήστη ανανεώνεται και χρησιμοποιείται για πληρωμές ή κρατήσεις.
 
 
-![UML](docks/markdown/uml/requirements/Ρ1.png)
+![UML](docs/markdown/uml/requirements/Ρ1.png)
 

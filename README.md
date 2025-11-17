@@ -141,4 +141,5 @@
 
 ![UML](docs/markdown/uml/requirements/R2_8_.png)
 ![UML](docs/markdown/uml/requirements/R2_9_.png)
+### Γράφουμε δοσοληψία διότι για να πάρει λεφτά από τον χρήστη το σύστημα κάνει ουσιαστικά ανάληψη από το πορτοφόλι του χρήστη
 ![UML](docs/markdown/uml/requirements/R2_10_.png)

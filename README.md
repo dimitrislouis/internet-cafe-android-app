@@ -119,13 +119,13 @@
 - Βασική Ροή: Διαγραφή χρήστη με έλεγχο στοιχείων
 - Εναλλακτική Ροή: Αν δεν υπάρχει λογαριασμός, εμφανίζει μήνυμα και ζητάει ξανά
 
-![UML](docs/markdown/uml/requirements/R2(1).png)
-![UML](docs/markdown/uml/requirements/R2(2).png)
-![UML](docs/markdown/uml/requirements/R2(3).png)
-![UML](docs/markdown/uml/requirements/R2(4).png)
-![UML](docs/markdown/uml/requirements/R2(5).png)
-![UML](docs/markdown/uml/requirements/R2(6).png)
-![UML](docs/markdown/uml/requirements/R2(7).png)
+![UML](docs/markdown/uml/requirements/R2_1_.png)
+![UML](docs/markdown/uml/requirements/R2_2_.png)
+![UML](docs/markdown/uml/requirements/R2_3_.png)
+![UML](docs/markdown/uml/requirements/R2_4.png)
+![UML](docs/markdown/uml/requirements/R2_5.png)
+![UML](docs/markdown/uml/requirements/R2_6_.png)
+![UML](docs/markdown/uml/requirements/R2_7_.png)
 
 ### 2.2. Μη Λειτουργικές Απαιτήσεις
 

@@ -119,13 +119,13 @@
 - Βασική Ροή: Διαγραφή χρήστη με έλεγχο στοιχείων
 - Εναλλακτική Ροή: Αν δεν υπάρχει λογαριασμός, εμφανίζει μήνυμα και ζητάει ξανά
 
-![UML](uml/requirements/R2_1_.png)
-![UML](uml/requirements/R2_2_.png)
-![UML](uml/requirements/R2_3_.png)
-![UML](uml/requirements/R2_4_.png)
-![UML](uml/requirements/R2_5_.png)
-![UML](uml/requirements/R2_6_.png)
-![UML](uml/requirements/R2_7_.png)
+![UML](uml/requirements/R2(1).png)
+![UML](uml/requirements/R2(2).png)
+![UML](uml/requirements/R2(3).png)
+![UML](uml/requirements/R2(4).png)
+![UML](uml/requirements/R2(5).png)
+![UML](uml/requirements/R2(6).png)
+![UML](uml/requirements/R2(7).png)
 
 ### 2.2. Μη Λειτουργικές Απαιτήσεις
 
@@ -137,8 +137,8 @@
 - **Συμβατότητα / Φορητότητα:** Windows, Linux, MAC
 - **Επεξεργασία Σφαλμάτων:** Διαχείριση σφαλμάτων χωρίς crash, logs για διαχειριστές
 
-![UML](uml/requirements/R2_Class_.png)
+![UML](uml/requirements/R2(Class).png)
 
-![UML](uml/requirements/R2_8_.png)
-![UML](uml/requirements/R2_9_.png)
-![UML](uml/requirements/R2_10_.png)
+![UML](uml/requirements/R2(8).png)
+![UML](uml/requirements/R2(9).png)
+![UML](uml/requirements/R2(10).png)

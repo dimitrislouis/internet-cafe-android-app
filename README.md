@@ -137,8 +137,8 @@
 - **Συμβατότητα / Φορητότητα:** Windows, Linux, MAC
 - **Επεξεργασία Σφαλμάτων:** Διαχείριση σφαλμάτων χωρίς crash, logs για διαχειριστές
 
-![UML](docs/markdown/uml/requirements/R2(Class).png)
+![UML](docs/markdown/uml/requirements/R2_Class_.png)
 
-![UML](docs/markdown/uml/requirements/R2(8).png)
-![UML](docs/markdown/uml/requirements/R2(9).png)
-![UML](docs/markdown/uml/requirements/R2(10).png)
+![UML](docs/markdown/uml/requirements/R2_8_.png)
+![UML](docs/markdown/uml/requirements/R2_9_.png)
+![UML](docs/markdown/uml/requirements/R2_10_.png)

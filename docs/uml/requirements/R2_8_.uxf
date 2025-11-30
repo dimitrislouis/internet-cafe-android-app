@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <diagram program="umlet" version="15.1">
-  <zoom_level>13</zoom_level>
+  <zoom_level>11</zoom_level>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>260</x>
-      <y>78</y>
-      <w>247</w>
-      <h>39</h>
+      <x>198</x>
+      <y>121</y>
+      <w>209</w>
+      <h>33</h>
     </coordinates>
-    <panel_attributes>: Ηλεκοτρονικό πορτοφόλι</panel_attributes>
+    <panel_attributes>: Πελάτης</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>364</x>
-      <y>195</y>
-      <w>26</w>
-      <h>1001</h>
+      <x>286</x>
+      <y>220</y>
+      <w>22</w>
+      <h>847</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -26,10 +26,10 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>676</x>
-      <y>78</y>
-      <w>130</w>
-      <h>39</h>
+      <x>550</x>
+      <y>121</y>
+      <w>110</w>
+      <h>33</h>
     </coordinates>
     <panel_attributes>: Δοσοληψία</panel_attributes>
     <additional_attributes/>
@@ -37,22 +37,22 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>377</x>
-      <y>208</y>
-      <w>273</w>
-      <h>65</h>
+      <x>297</x>
+      <y>231</y>
+      <w>242</w>
+      <h>55</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
-προβολή υπόλοιπου</panel_attributes>
+προβολή υπόλοιπου ()</panel_attributes>
     <additional_attributes>20.0;30.0;60.0;30.0;60.0;10.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>377</x>
-      <y>247</y>
-      <w>26</w>
-      <h>78</h>
+      <x>297</x>
+      <y>264</y>
+      <w>22</w>
+      <h>66</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -60,10 +60,10 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>364</x>
-      <y>104</y>
-      <w>39</w>
-      <h>117</h>
+      <x>286</x>
+      <y>143</y>
+      <w>33</w>
+      <h>99</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
     <additional_attributes>10.0;70.0;10.0;10.0</additional_attributes>
@@ -71,10 +71,10 @@
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>260</x>
-      <y>117</y>
-      <w>1768</w>
-      <h>1079</h>
+      <x>198</x>
+      <y>154</y>
+      <w>1496</w>
+      <h>913</h>
     </coordinates>
     <panel_attributes>alt   
 --
@@ -115,10 +115,10 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1443</x>
-      <y>104</y>
-      <w>39</w>
-      <h>858</h>
+      <x>1199</x>
+      <y>143</y>
+      <w>33</w>
+      <h>726</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;640.0</additional_attributes>
@@ -126,10 +126,10 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1105</x>
-      <y>78</y>
-      <w>130</w>
-      <h>39</h>
+      <x>913</x>
+      <y>121</y>
+      <w>110</w>
+      <h>33</h>
     </coordinates>
     <panel_attributes>: Κατάθεση</panel_attributes>
     <additional_attributes/>
@@ -137,10 +137,10 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1391</x>
-      <y>78</y>
-      <w>130</w>
-      <h>39</h>
+      <x>1155</x>
+      <y>121</y>
+      <w>110</w>
+      <h>33</h>
     </coordinates>
     <panel_attributes>: Ανάληψη</panel_attributes>
     <additional_attributes/>
@@ -148,10 +148,10 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1157</x>
-      <y>104</y>
-      <w>39</w>
-      <h>403</h>
+      <x>957</x>
+      <y>143</y>
+      <w>33</w>
+      <h>341</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;290.0</additional_attributes>
@@ -159,10 +159,10 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>728</x>
-      <y>104</y>
-      <w>39</w>
-      <h>338</h>
+      <x>594</x>
+      <y>143</y>
+      <w>33</w>
+      <h>286</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;240.0</additional_attributes>
@@ -170,10 +170,10 @@
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>728</x>
-      <y>416</y>
-      <w>26</w>
-      <h>780</h>
+      <x>594</x>
+      <y>407</y>
+      <w>22</w>
+      <h>660</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -181,22 +181,22 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>377</x>
-      <y>455</y>
-      <w>806</w>
-      <h>52</h>
+      <x>297</x>
+      <y>440</y>
+      <w>682</w>
+      <h>44</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
-Εισαγωγή στοιχείων τραπεζικής κάρτας</panel_attributes>
+Εισαγωγή στοιχείων τραπεζικής κάρτας ()</panel_attributes>
     <additional_attributes>600.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1157</x>
-      <y>481</y>
-      <w>26</w>
-      <h>78</h>
+      <x>957</x>
+      <y>462</y>
+      <w>22</w>
+      <h>66</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -204,10 +204,10 @@
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>299</x>
-      <y>793</y>
-      <w>1586</w>
-      <h>221</h>
+      <x>231</x>
+      <y>726</y>
+      <w>1342</w>
+      <h>187</h>
     </coordinates>
     <panel_attributes>loop
 --
@@ -219,10 +219,10 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1157</x>
-      <y>546</y>
-      <w>39</w>
-      <h>65</h>
+      <x>957</x>
+      <y>517</y>
+      <w>33</w>
+      <h>55</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;30.0</additional_attributes>
@@ -230,22 +230,22 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>741</x>
-      <y>559</y>
-      <w>455</w>
-      <h>52</h>
+      <x>605</x>
+      <y>528</y>
+      <w>385</w>
+      <h>44</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
-Εισαγωγή ποσού κατάθεσης</panel_attributes>
+Εισαγωγή ποσού κατάθεσης ()</panel_attributes>
     <additional_attributes>330.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1157</x>
-      <y>585</y>
-      <w>26</w>
-      <h>104</h>
+      <x>957</x>
+      <y>550</y>
+      <w>22</w>
+      <h>88</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -253,10 +253,10 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>741</x>
-      <y>663</y>
-      <w>442</w>
-      <h>52</h>
+      <x>605</x>
+      <y>616</y>
+      <w>374</w>
+      <h>44</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 Επιστροφή ποσού</panel_attributes>
@@ -265,10 +265,10 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1157</x>
-      <y>676</y>
-      <w>39</w>
-      <h>546</h>
+      <x>957</x>
+      <y>627</y>
+      <w>33</w>
+      <h>462</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;400.0</additional_attributes>
@@ -276,22 +276,22 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>741</x>
-      <y>910</y>
-      <w>728</w>
-      <h>52</h>
+      <x>605</x>
+      <y>825</y>
+      <w>616</w>
+      <h>44</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
-Εισαγωγή ποσού ανάληψης</panel_attributes>
+Εισαγωγή ποσού ανάληψης ()</panel_attributes>
     <additional_attributes>540.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1443</x>
-      <y>936</y>
-      <w>26</w>
-      <h>130</h>
+      <x>1199</x>
+      <y>847</y>
+      <w>22</w>
+      <h>110</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -299,10 +299,10 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>741</x>
-      <y>1040</y>
-      <w>728</w>
-      <h>52</h>
+      <x>605</x>
+      <y>935</y>
+      <w>616</w>
+      <h>44</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 Επιστροφή ποσού</panel_attributes>
@@ -311,10 +311,10 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>377</x>
-      <y>702</y>
-      <w>377</w>
-      <h>52</h>
+      <x>297</x>
+      <y>649</y>
+      <w>319</w>
+      <h>44</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 Κατάθεση ποσού</panel_attributes>
@@ -323,10 +323,10 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>377</x>
-      <y>1079</y>
-      <w>377</w>
-      <h>52</h>
+      <x>297</x>
+      <y>968</y>
+      <w>319</w>
+      <h>44</h>
     </coordinates>
     <panel_attributes>lt=.&gt;
 Ανάληψη ποσού</panel_attributes>
@@ -335,10 +335,10 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1443</x>
-      <y>1053</y>
-      <w>39</w>
-      <h>169</h>
+      <x>1199</x>
+      <y>946</y>
+      <w>33</w>
+      <h>143</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;110.0</additional_attributes>
@@ -346,10 +346,10 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>364</x>
-      <y>1183</y>
-      <w>39</w>
-      <h>91</h>
+      <x>286</x>
+      <y>1056</y>
+      <w>33</w>
+      <h>77</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;50.0</additional_attributes>
@@ -357,10 +357,10 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>728</x>
-      <y>1183</y>
-      <w>39</w>
-      <h>91</h>
+      <x>594</x>
+      <y>1056</y>
+      <w>33</w>
+      <h>77</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;50.0</additional_attributes>
@@ -368,10 +368,10 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1157</x>
-      <y>1183</y>
-      <w>39</w>
-      <h>91</h>
+      <x>957</x>
+      <y>1056</y>
+      <w>33</w>
+      <h>77</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;50.0</additional_attributes>
@@ -379,10 +379,10 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1443</x>
-      <y>1183</y>
-      <w>39</w>
-      <h>91</h>
+      <x>1199</x>
+      <y>1056</y>
+      <w>33</w>
+      <h>77</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;50.0</additional_attributes>
@@ -390,10 +390,10 @@
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>299</x>
-      <y>455</y>
-      <w>1066</w>
-      <h>234</h>
+      <x>231</x>
+      <y>440</y>
+      <w>902</w>
+      <h>198</h>
     </coordinates>
     <panel_attributes>loop
 --

@@ -6,6 +6,22 @@ public class PC {
 
     private Store store;
 
+    public int getID() {
+        return ID;
+    }
+
+    public void setID(int ID) {
+        this.ID = ID;
+    }
+
+    public Store getStore() {
+        return store;
+    }
+
+    public void setStore(Store store) {
+        this.store = store;
+    }
+
     PC(Store store, int ID){
         this.store = store;
         this.ID = ID;

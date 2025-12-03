@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 
 public class Reservation {
     private LocalDateTime date;
-    private String hour;
+
     private int duration;
 
     //private double total_price;
@@ -19,9 +19,8 @@ public class Reservation {
         this.pc = pc;
     }
 
-    Reservation(LocalDateTime date, String hour, int duration, PC pc){
+    Reservation(LocalDateTime date, int duration, PC pc){
         this.date = date;
-        this.hour = hour;
         this.duration = duration;
         this.pc = pc;
     }
@@ -34,13 +33,6 @@ public class Reservation {
         this.date = date;
     }
 
-    public String getHour() {
-        return hour;
-    }
-
-    public void setHour(String hour) {
-        this.hour = hour;
-    }
 
     public int getDuration() {
         return duration;
@@ -51,6 +43,7 @@ public class Reservation {
     }
 
     private double getTotalPrice() {
+        //1.25 euro per hour
         double rawPrice = 1.25 * duration;
         return Math.round(rawPrice * 100.0) / 100.0;
         //round to 2 decimals

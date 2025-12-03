@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 public class DigitalWallet {
     private double balance;
-    private final List<Transaction> history = new ArrayList<>();
+    private final List<Transaction> transactionList = new ArrayList<>();
 
     public DigitalWallet(){
         this.balance = 0;
@@ -16,7 +16,7 @@ public class DigitalWallet {
             throw new IllegalArgumentException("Deposit amount must be positive.");
         }
         this.balance += amount;
-        history.add(new Deposit(amount));
+        transactionList.add(new Deposit(amount));
     }
 
 
@@ -29,15 +29,15 @@ public class DigitalWallet {
             throw new IllegalStateException("Insufficient funds! Current balance: " + this.balance);
         }
         this.balance -= amount;
-        history.add(new Withdraw(amount));
+        transactionList.add(new Withdraw(amount));
     }
 
 
     public double getBalance() {
-        return balance;
+        return this.balance;
     }
 
-    public List<Transaction> getHistory() {
-        return history;
+    public List<Transaction> getTransactionList() {
+        return this.transactionList;
     }
 }

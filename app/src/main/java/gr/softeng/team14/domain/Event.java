@@ -65,6 +65,17 @@ public class Event {
         this.store = store;
     }
 
+    public List<Customer> getCustomerList() {
+        return this.customerList;
+    }
+
+    public void addCustomer(Customer customer) {
+        customerList.add(customer);
+
+    }
+
+
+
     Event(String title, String requirements, String description, LocalDateTime date, String hour, Store store){
         this.title = title;
         this.requirements = requirements;

@@ -24,7 +24,7 @@ public class ReservationTest {
 
         Reservation res = new Reservation(LocalDateTime.now(), 4, pc);
 
-
+        //price per hour = 1.25
         assertEquals(5.00, res.getTotalPrice(), 0.01);
     }
 

@@ -11,7 +11,7 @@ public class EmployeeTest {
     private Store store;
 
     @Before
-    public void setUp()  {
+    public void setUp() {
         store = new Store(new Address("Kaftatzoglou", 20, "Athens", "11144"), "09:00-21:00");
 
         employee = new Employee(

@@ -19,7 +19,7 @@ public class Reservation {
         this.pc = pc;
     }
 
-    Reservation(LocalDateTime date, int duration, PC pc){
+    public Reservation(LocalDateTime date, int duration, PC pc){
         this.date = date;
         this.duration = duration;
         this.pc = pc;
@@ -42,7 +42,7 @@ public class Reservation {
         this.duration = duration;
     }
 
-    private double getTotalPrice() {
+    public double getTotalPrice() {
         //1.25 euro per hour
         double rawPrice = 1.25 * duration;
         return Math.round(rawPrice * 100.0) / 100.0;

@@ -21,3 +21,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "team14"
 include(":app")
+include(":app")
+include(":app")
+ 

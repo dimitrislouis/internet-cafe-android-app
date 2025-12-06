@@ -10,16 +10,24 @@ import java.time.LocalDateTime;
 public class EventTest {
 
     Event event;
-    LocalDateTime date = LocalDateTime.of(2025,12,10,19,00);
-    Address testAddressEvent = new Address("Papagou",16,"Athina","15261");
-    Store testStore = new Store(testAddressEvent,"10:00 - 24:00");
-    Address testAddressCustomer = new Address("Perikleous",40,"Athina","15263");
+    LocalDateTime date;
+    Address testAddressEvent;
+    Store testStore;
+    Address testAddressCustomer;
 
-    Customer testCustomer = new Customer("Nikos12","0000","nikos12@aueb.gr","Nikos Nikolaou",testAddressCustomer);
+    Customer testCustomer;
 
 
     @Before
     public void setUp() throws Exception {
+
+        date = LocalDateTime.of(2025,12,10,19,00);
+        testAddressEvent = new Address("Papagou",16,"Athina","15261");
+        testStore = new Store(testAddressEvent,"10:00 - 24:00");
+        testAddressCustomer = new Address("Perikleous",40,"Athina","15263");
+        testCustomer = new Customer("Nikos12","0000","nikos12@aueb.gr","Nikos Nikolaou",testAddressCustomer);
+
+
         event = new Event("FIFA TOURNAMENT","Participant's age should be over 14, participation = 5 euros"
         ,"2V2 Tournament",date,"19:00",testStore);
 

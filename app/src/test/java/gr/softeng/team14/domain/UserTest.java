@@ -10,7 +10,7 @@ public class UserTest {
     private User user;
 
     @Before
-    public void setUp()  {
+    public void setUp() {
         user = new User("giannis10", "password", "giannis10@gmail.com", "Giannis Zorbas");
     }
 

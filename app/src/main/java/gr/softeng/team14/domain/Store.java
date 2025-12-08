@@ -16,6 +16,14 @@ public class Store {
 
     private List<Employee> employeeList = new ArrayList<>();
 
+    public List<Reservation> getReservationActiveList() {
+        return reservationActiveList;
+    }
+
+    public void setReservationActiveList(List<Reservation> reservationActiveList) {
+        this.reservationActiveList = reservationActiveList;
+    }
+
     public int getAvailable_pcs() {
         int sum = 0;
 
@@ -85,7 +93,7 @@ public class Store {
     }
 
 
-    private void setAvailablePCs(){
+    public void setAvailablePCs(){
 
         LocalDateTime now = LocalDateTime.now();
 

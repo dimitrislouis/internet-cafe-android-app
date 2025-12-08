@@ -22,7 +22,7 @@ public class PC {
         this.store = store;
     }
 
-    PC(Store store, int ID){
+    public PC(Store store, int ID){
         this.store = store;
         this.ID = ID;
     }

@@ -1,0 +1,7 @@
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8dp">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp">
+        <TextView android:id="@+id/pcName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+        <TextView android:id="@+id/pcStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/pcName" />
+        <Button android:id="@+id/btnActionBook" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="Κράτηση" />
+    </RelativeLayout>
+</androidx.cardview.widget.CardView>

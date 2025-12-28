@@ -11,15 +11,45 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Team14">
+
         <activity
-            android:name=".MainActivity"
+            android:name=".view.booking.reservation.completed.CompletedActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".view.booking.reservation.ReservationActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".view.register.RegisterActivity"
+            android:exported="true" />
+
+
+        <activity
+            android:name=".view.wallet.WalletActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".view.login.LoginActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".view.event.EventActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".view.homepage.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".view.booking.BookingActivity"
+            android:exported="true" />
+
     </application>
 
 </manifest>

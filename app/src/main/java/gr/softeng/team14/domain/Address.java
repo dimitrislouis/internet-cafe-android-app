@@ -8,7 +8,7 @@ public class Address {
     private String city;
     private String zip_code;
 
-    Address(String street, int number, String city, String zip_code){
+    public Address(String street, int number, String city, String zip_code){
         this.street = street;
         this.number = number;
         this.city = city;

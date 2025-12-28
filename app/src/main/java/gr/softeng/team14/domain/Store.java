@@ -70,7 +70,7 @@ public class Store {
         this.employeeList = employeeList;
     }
 
-    Store(Address address, String operating_hours){
+    public Store(Address address, String operating_hours){
         this.address = address;
         this.operating_hours = operating_hours;
     }

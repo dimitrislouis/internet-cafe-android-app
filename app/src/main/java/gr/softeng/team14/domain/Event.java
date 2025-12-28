@@ -76,7 +76,7 @@ public class Event {
 
 
 
-    Event(String title, String requirements, String description, LocalDateTime date, String hour, Store store){
+    public Event(String title, String requirements, String description, LocalDateTime date, String hour, Store store){
         this.title = title;
         this.requirements = requirements;
         this.description = description;

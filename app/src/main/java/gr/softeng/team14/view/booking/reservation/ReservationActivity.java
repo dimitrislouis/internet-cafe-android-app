@@ -20,6 +20,7 @@ public class ReservationActivity extends AppCompatActivity implements Reservatio
     private ReservationViewModel viewModel;
     private ReservationPresenter presenter;
 
+    // UI Elements
     private TextView tvPCInfo;
     private EditText etDuration;
     private Button btnConfirm;
@@ -36,17 +37,18 @@ public class ReservationActivity extends AppCompatActivity implements Reservatio
             return insets;
         });
 
-        // 1. UI Initialization
+        // 1. UI Initialization (Σύνδεση με το XML)
         tvPCInfo = findViewById(R.id.tvPCInfo);
         etDuration = findViewById(R.id.etDuration);
         btnConfirm = findViewById(R.id.btnConfirmReservation);
 
-        // 2. MVP & ViewModel Init (Όπως στο BookingActivity)
+        // 2. MVP & ViewModel Init
         viewModel = new ViewModelProvider(this).get(ReservationViewModel.class);
         presenter = viewModel.getPresenter();
         presenter.setView(this);
 
         // 3. Λήψη δεδομένων και φόρτωση
+        // Το "PC_ID" πρέπει να είναι το ίδιο key που έβαλες στο intent στον Adapter
         int pcId = getIntent().getIntExtra("PC_ID", -1);
         presenter.loadPC(pcId);
 
@@ -75,6 +77,6 @@ public class ReservationActivity extends AppCompatActivity implements Reservatio
 
     @Override
     public void finishActivity() {
-        finish();
+        finish(); // Κλείνει το Activity
     }
 }

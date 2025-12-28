@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import gr.softeng.team14.domain.Customer;
 import gr.softeng.team14.domain.PC;
 import gr.softeng.team14.domain.Reservation;
+import gr.softeng.team14.domain.Store; // Προστέθηκε αυτό το import
 import gr.softeng.team14.domain.memory.MemoryRepository;
 
 public class ReservationPresenter {
@@ -20,17 +21,20 @@ public class ReservationPresenter {
      * Φόρτωση του PC με βάση το ID που ήρθε από το Intent
      */
     public void loadPC(int pcId) {
-        // Ψάχνουμε το PC στη βάση
-        // Υποθέτουμε ότι ψάχνουμε σε όλα τα καταστήματα ή έχουμε μέθοδο εύρεσης
         boolean found = false;
 
-        // Απλή αναζήτηση για το παράδειγμα (προσαρμόστε ανάλογα με τη δομή σας)
-        for (PC pc : MemoryRepository.getInstance().getStore().getPCList()) {
-            if (pc.getID() == pcId) {
-                this.selectedPC = pc;
-                found = true;
-                break;
+        // ΔΙΟΡΘΩΣΗ: Ψάχνουμε σε όλα τα καταστήματα
+        // 1. Loop στα καταστήματα
+        for (Store store : MemoryRepository.getInstance().getStores()) {
+            // 2. Loop στα PC του κάθε καταστήματος
+            for (PC pc : store.getPCList()) {
+                if (pc.getID() == pcId) {
+                    this.selectedPC = pc;
+                    found = true;
+                    break; // Βρέθηκε το PC
+                }
             }
+            if (found) break; // Σταματάμε το ψάξιμο
         }
 
         if (found) {
@@ -68,7 +72,14 @@ public class ReservationPresenter {
             return;
         }
 
+        // Εδώ χρειάζεται να έχεις προσθέσει τα imports για Customer και MemoryRepository
         Customer customer = MemoryRepository.getInstance().getCurrentCustomer();
+
+        if (customer == null) {
+            view.showError("Σφάλμα: Δεν βρέθηκε συνδεδεμένος χρήστης.");
+            return;
+        }
+
         Reservation res = new Reservation(LocalDateTime.now(), duration, selectedPC);
         double cost = res.getTotalPrice();
 
@@ -76,8 +87,7 @@ public class ReservationPresenter {
             customer.getDigitalWallet().withdraw(cost);
             selectedPC.setAvailable(false);
 
-            // Αν χρειάζεται να αποθηκεύσετε την κράτηση στο Repository:
-            // MemoryRepository.getInstance().addReservation(res);
+            // Προαιρετικά: MemoryRepository.getInstance().addReservation(res);
 
             view.showSuccessMessage("Επιτυχία! Κόστος: " + cost + "€");
             view.finishActivity();

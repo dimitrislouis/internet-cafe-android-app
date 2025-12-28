@@ -21,8 +21,7 @@ public class MemoryRepository {
         // --- Αρχικοποίηση Δεδομένων ---
 
         // 1. Δημιουργία Address
-        // Προσοχή: Βεβαιώσου ότι ο Constructor της Address ταιριάζει με αυτόν εδώ.
-        // Αν η Address παίρνει (String, int, String, String), κράτα το έτσι.
+        // Εδώ χρησιμοποιούμε τον constructor Address(String street, int number, String city, String zip)
         Address addr = new Address("Σταδίου", 5, "Αθήνα", "10559");
 
         // 2. Δημιουργία Default Χρήστη
@@ -67,23 +66,25 @@ public class MemoryRepository {
         return currentCustomer;
     }
 
-    /**
-     * ΑΥΤΗ ΕΙΝΑΙ Η ΜΕΘΟΔΟΣ ΠΟΥ ΕΛΕΙΠΕ.
-     * Την καλεί ο RegisterPresenter για να "συνδέσει" τον νέο χρήστη.
-     */
     public void setCurrentCustomer(Customer customer) {
         this.currentCustomer = customer;
-        // Προσθέτουμε τον νέο χρήστη και στη λίστα όλων των χρηστών
-        this.users.add(customer);
+        if (!users.contains(customer)) {
+            this.users.add(customer);
+        }
     }
 
     public List<Store> getStores() {
         return stores;
     }
 
-    /**
-     * Μέθοδος για να πάρεις όλους τους εγγεγραμμένους χρήστες (χρήσιμη για Login αργότερα)
-     */
+    // Βοηθητική μέθοδος για να αποφύγεις errors αν ζητάς μεμονωμένο store
+    public Store getStore() {
+        if (!stores.isEmpty()) {
+            return stores.get(0);
+        }
+        return null;
+    }
+
     public List<Customer> getUsers() {
         return users;
     }

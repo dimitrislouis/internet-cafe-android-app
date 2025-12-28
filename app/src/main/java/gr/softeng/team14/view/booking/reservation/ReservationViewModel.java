@@ -6,7 +6,6 @@ public class ReservationViewModel extends ViewModel {
     private ReservationPresenter presenter;
 
     public ReservationViewModel() {
-        // Δημιουργούμε τον Presenter εδώ
         this.presenter = new ReservationPresenter();
     }
 

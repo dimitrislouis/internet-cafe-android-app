@@ -1,9 +1,10 @@
 package gr.softeng.team14.view.event;
 
-import android.view.*;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
@@ -11,9 +12,19 @@ import gr.softeng.team14.R;
 import gr.softeng.team14.domain.Event;
 
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
-    private List<Event> eventList;
 
-    public EventAdapter(List<Event> eventList) { this.eventList = eventList; }
+    // Interface για να επικοινωνούμε με το Activity
+    public interface OnEventClickListener {
+        void onEventClick(Event event);
+    }
+
+    private List<Event> eventList;
+    private OnEventClickListener listener;
+
+    public EventAdapter(List<Event> eventList, OnEventClickListener listener) {
+        this.eventList = eventList;
+        this.listener = listener;
+    }
 
     @NonNull
     @Override
@@ -27,13 +38,11 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         Event event = eventList.get(position);
         holder.txtTitle.setText(event.getTitle());
 
-        // Εμφάνιση Description & Requirements με το πάτημα
+        // Αντί να ανοίγουμε Dialog εδώ, καλούμε τον listener
         holder.itemView.setOnClickListener(v -> {
-            new AlertDialog.Builder(v.getContext())
-                    .setTitle(event.getTitle())
-                    .setMessage("Περιγραφή: " + event.getDescription() + "\n\nΑπαιτήσεις: " + event.getRequirements())
-                    .setPositiveButton("OK", null)
-                    .show();
+            if (listener != null) {
+                listener.onEventClick(event);
+            }
         });
     }
 

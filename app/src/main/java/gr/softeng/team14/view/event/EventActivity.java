@@ -1,27 +1,50 @@
 package gr.softeng.team14.view.event;
 
 import android.os.Bundle;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import gr.softeng.team14.R;
-import gr.softeng.team14.domain.Store;
-import gr.softeng.team14.domain.memory.MemoryRepository;
+import java.util.List;
 
-public class EventActivity extends AppCompatActivity {
+import gr.softeng.team14.R;
+import gr.softeng.team14.domain.Event;
+
+public class EventActivity extends AppCompatActivity implements EventView {
+
+    private EventViewModel viewModel;
+    private EventPresenter presenter;
+    private RecyclerView recyclerView;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_event);
 
-        RecyclerView rv = findViewById(R.id.recyclerViewEvents);
-        rv.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView = findViewById(R.id.recyclerViewEvents);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        // Λήψη του πρώτου καταστήματος
-        Store store = MemoryRepository.getInstance().getStores().get(0);
+        // MVP Init
+        viewModel = new ViewModelProvider(this).get(EventViewModel.class);
+        presenter = viewModel.getPresenter();
+        presenter.setView(this);
+    }
 
-        EventAdapter adapter = new EventAdapter(store.getEventList());
-        rv.setAdapter(adapter);
+    @Override
+    public void displayEvents(List<Event> events) {
+        // Δημιουργούμε τον Adapter περνώντας του τη λίστα ΚΑΙ τι να κάνει στο κλικ (καλεί τον Presenter)
+        EventAdapter adapter = new EventAdapter(events, event -> presenter.onEventSelected(event));
+        recyclerView.setAdapter(adapter);
+    }
+
+    @Override
+    public void showEventDetails(String title, String message) {
+        new AlertDialog.Builder(this)
+                .setTitle(title)
+                .setMessage(message)
+                .setPositiveButton("OK", null)
+                .show();
     }
 }

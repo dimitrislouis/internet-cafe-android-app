@@ -1,6 +1,5 @@
 package gr.softeng.team14.view.booking.storelist;
 
-import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,14 +10,20 @@ import java.util.List;
 
 import gr.softeng.team14.R;
 import gr.softeng.team14.domain.Store;
-import gr.softeng.team14.view.booking.BookingActivity;
 
 public class StoreAdapter extends RecyclerView.Adapter<StoreAdapter.StoreViewHolder> {
 
-    private List<Store> storeList;
+    // Interface για να επικοινωνούμε με το Activity
+    public interface OnStoreClickListener {
+        void onStoreClick(int position);
+    }
 
-    public StoreAdapter(List<Store> storeList) {
+    private List<Store> storeList;
+    private OnStoreClickListener listener;
+
+    public StoreAdapter(List<Store> storeList, OnStoreClickListener listener) {
         this.storeList = storeList;
+        this.listener = listener;
     }
 
     @NonNull
@@ -34,11 +39,11 @@ public class StoreAdapter extends RecyclerView.Adapter<StoreAdapter.StoreViewHol
         holder.txtAddress.setText(store.getAddress().getStreet() + " " + store.getAddress().getNumber());
         holder.txtHours.setText("Ωράριο: " + store.getOperating_hours());
 
-        // Με το κλικ, στέλνουμε τον χρήστη στην BookingActivity για το συγκεκριμένο κατάστημα
+        // Αντί για Intent, καλούμε τον listener
         holder.itemView.setOnClickListener(v -> {
-            Intent intent = new Intent(v.getContext(), BookingActivity.class);
-            intent.putExtra("STORE_INDEX", position);
-            v.getContext().startActivity(intent);
+            if (listener != null) {
+                listener.onStoreClick(position);
+            }
         });
     }
 

@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModel;
 public class RegisterViewModel extends ViewModel {
     private RegisterPresenter presenter;
 
-    public RegisterViewModel(){
+    public RegisterViewModel() {
         this.presenter = new RegisterPresenter();
     }
 

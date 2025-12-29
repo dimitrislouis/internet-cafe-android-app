@@ -17,17 +17,15 @@ public class RegisterPresenter {
         this.view = view;
     }
 
-    /**
-     * Η μέθοδος δέχεται τα δεδομένα από το Activity
-     */
+
     public void signUp(String name, String surname, String phone, String email,
-                       String street, String city, String zip,
+                       String street, String num, String city, String zip,
                        String username, String password, String confirmPassword) {
 
         // 1. Έλεγχος Υποχρεωτικών Πεδίων
         if (name.isEmpty() || surname.isEmpty() || email.isEmpty() ||
-                username.isEmpty() || password.isEmpty() || street.isEmpty()) {
-            view.showError("Παρακαλώ συμπληρώστε τα υποχρεωτικά πεδία.");
+                username.isEmpty() || password.isEmpty() || street.isEmpty() || num.isEmpty() || city.isEmpty() || zip.isEmpty()) {
+            view.showError("Παρακαλώ συμπληρώστε ολα τα υποχρεωτικά πεδία");
             return;
         }
 
@@ -40,10 +38,8 @@ public class RegisterPresenter {
         // 3. Δημιουργία Address
         Address address;
         try {
-            // ΔΙΟΡΘΩΣΗ: Ο constructor της Address θέλει (String, int, String, String).
-            // Επειδή στο XML παίρνουμε την οδό ως String (π.χ. "Πανεπιστημίου 10"),
-            // βάζουμε το 0 ως αριθμό για να ικανοποιήσουμε τον constructor.
-            address = new Address(street, 0, city, zip);
+            int numInt = Integer.parseInt(num.trim());
+            address = new Address(street, numInt, city, zip);
 
         } catch (Exception e) {
             view.showError("Σφάλμα στη διεύθυνση: " + e.getMessage());
@@ -63,7 +59,8 @@ public class RegisterPresenter {
             repository.setCurrentCustomer(newCustomer);
 
             view.showSuccessMessage("Επιτυχής εγγραφή: " + username);
-            view.finishActivity();
+            view.gotoLogin();
+            //view.finishActivity();
 
         } catch (Exception e) {
             view.showError("Σφάλμα κατά την εγγραφή: " + e.getMessage());

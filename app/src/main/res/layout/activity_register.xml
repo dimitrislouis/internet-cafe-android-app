@@ -8,6 +8,21 @@
     tools:context=".view.register.RegisterActivity">
 
     <EditText
+        android:id="@+id/edtRegisterAddressNum"
+        android:layout_width="69dp"
+        android:layout_height="34dp"
+        android:layout_marginStart="12dp"
+        android:ems="10"
+        android:hint="Αριθμός"
+        android:inputType="number"
+        android:textColor="@color/black"
+        android:textColorHint="@color/grey"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="@+id/edtRegisterAddressStreet"
+        app:layout_constraintStart_toEndOf="@+id/edtRegisterAddressStreet"
+        app:layout_constraintTop_toTopOf="@+id/edtRegisterAddressStreet" />
+
+    <EditText
         android:id="@+id/edtRegisterSurname"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -40,12 +55,12 @@
 
     <EditText
         android:id="@+id/edtRegisterPhoneNum"
-        android:layout_width="145dp"
-        android:layout_height="33dp"
+        android:layout_width="179dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
         android:ems="10"
-        android:hint="Τηλέφωνο"
+        android:hint="Τηλέφωνο (μη υποχρεωτικό)"
         android:inputType="phone"
         android:textColor="@color/black"
         android:textColorHint="@color/grey"
@@ -82,18 +97,18 @@
         android:textColor="@color/black"
         android:textColorHint="@color/grey"
         android:textSize="12sp"
-        app:layout_constraintEnd_toEndOf="@+id/edtRegisterPhoneNum"
+        app:layout_constraintEnd_toEndOf="@+id/edtRegisterSurname"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/edtRegisterPhoneNum" />
 
     <EditText
         android:id="@+id/edtRegisterAddressStreet"
-        android:layout_width="107dp"
-        android:layout_height="37dp"
+        android:layout_width="93dp"
+        android:layout_height="36dp"
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
         android:ems="10"
-        android:hint="Οδός και Αριθμός"
+        android:hint="Οδός"
         android:inputType="text"
         android:textColor="@color/black"
         android:textColorHint="@color/grey"
@@ -105,23 +120,22 @@
         android:id="@+id/edtRegisterAddressCity"
         android:layout_width="84dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
+        android:layout_marginStart="12dp"
         android:ems="10"
         android:hint="Πόλη"
         android:inputType="text"
         android:textColor="@color/black"
         android:textColorHint="@color/grey"
         android:textSize="12sp"
-        app:layout_constraintBottom_toBottomOf="@+id/edtRegisterAddressStreet"
-        app:layout_constraintStart_toEndOf="@+id/edtRegisterAddressStreet"
-        app:layout_constraintTop_toTopOf="@+id/edtRegisterAddressStreet"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintBottom_toBottomOf="@+id/edtRegisterAddressNum"
+        app:layout_constraintStart_toEndOf="@+id/edtRegisterAddressNum"
+        app:layout_constraintTop_toTopOf="@+id/edtRegisterAddressNum" />
 
     <EditText
         android:id="@+id/edtRegisterAddressPostalCode"
-        android:layout_width="97dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
+        android:layout_width="68dp"
+        android:layout_height="37dp"
+        android:layout_marginStart="12dp"
         android:ems="10"
         android:hint="ΤΚ"
         android:inputType="number"
@@ -130,7 +144,8 @@
         android:textSize="12sp"
         app:layout_constraintBottom_toBottomOf="@+id/edtRegisterAddressCity"
         app:layout_constraintStart_toEndOf="@+id/edtRegisterAddressCity"
-        app:layout_constraintTop_toTopOf="@+id/edtRegisterAddressCity" />
+        app:layout_constraintTop_toTopOf="@+id/edtRegisterAddressCity"
+        app:layout_constraintVertical_bias="0.0" />
 
     <EditText
         android:id="@+id/edtRegisterUsername"
@@ -187,5 +202,16 @@
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/edtRegisterConfirmPassword" />
+
+    <TextView
+        android:id="@+id/txtRegisterError"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:textColor="@color/black"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

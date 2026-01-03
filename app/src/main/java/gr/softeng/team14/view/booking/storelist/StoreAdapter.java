@@ -13,7 +13,7 @@ import gr.softeng.team14.domain.Store;
 
 public class StoreAdapter extends RecyclerView.Adapter<StoreAdapter.StoreViewHolder> {
 
-    // Interface για να επικοινωνούμε με το Activity
+
     public interface OnStoreClickListener {
         void onStoreClick(int position);
     }
@@ -39,7 +39,7 @@ public class StoreAdapter extends RecyclerView.Adapter<StoreAdapter.StoreViewHol
         holder.txtAddress.setText(store.getAddress().getStreet() + " " + store.getAddress().getNumber());
         holder.txtHours.setText("Ωράριο: " + store.getOperating_hours());
 
-        // Αντί για Intent, καλούμε τον listener
+
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onStoreClick(position);

@@ -24,18 +24,18 @@ public class WalletActivity extends AppCompatActivity implements WalletView {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_wallet);
 
-        // Αρχικοποίηση View Elements
+
         txtBalance = findViewById(R.id.txtBalance);
         etAmount = findViewById(R.id.etAmount);
         Button btnDeposit = findViewById(R.id.btnDeposit);
         Button btnWithdraw = findViewById(R.id.btnWithdraw);
 
-        // Αρχικοποίηση MVP + ViewModel
+
         viewModel = new ViewModelProvider(this).get(WalletViewModel.class);
         presenter = viewModel.getPresenter();
-        presenter.setView(this); // Αυτό θα καλέσει αυτόματα και την ενημέρωση του υπολοίπου
+        presenter.setView(this);
 
-        // Listeners - Απλά καλούν τον Presenter
+
         btnDeposit.setOnClickListener(v ->
                 presenter.deposit(etAmount.getText().toString())
         );
@@ -45,7 +45,7 @@ public class WalletActivity extends AppCompatActivity implements WalletView {
         );
     }
 
-    // --- Υλοποίηση του WalletView ---
+
 
     @Override
     public void setBalance(String amount) {

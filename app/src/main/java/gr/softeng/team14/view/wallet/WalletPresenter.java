@@ -1,7 +1,7 @@
 package gr.softeng.team14.view.wallet;
 
 import gr.softeng.team14.domain.Customer;
-import gr.softeng.team14.domain.memory.MemoryRepository;
+import gr.softeng.team14.util.Session;
 
 public class WalletPresenter {
 
@@ -9,17 +9,23 @@ public class WalletPresenter {
     private Customer customer;
 
     public WalletPresenter() {
-        // Λαμβάνουμε τον πελάτη κατά την αρχικοποίηση (ή όποτε χρειαστεί)
-        this.customer = MemoryRepository.getInstance().getCurrentCustomer();
+        this.customer = Session.getInstance().getLoggedCustomer();
     }
 
     public void setView(WalletView view) {
         this.view = view;
-        // Μόλις συνδεθεί το view, ενημερώνουμε αμέσως το UI με το τρέχον υπόλοιπο
+
+        if (customer == null) {
+            view.showToast("Σφάλμα: Δεν βρέθηκε συνδεδεμένος χρήστης.");
+            return;
+        }
+
         updateBalanceDisplay();
     }
 
     public void deposit(String amountStr) {
+        if (customer == null) return;
+
         try {
             double amount = Double.parseDouble(amountStr);
             customer.getDigitalWallet().deposit(amount);
@@ -32,6 +38,8 @@ public class WalletPresenter {
     }
 
     public void withdraw(String amountStr) {
+        if (customer == null) return;
+
         try {
             double amount = Double.parseDouble(amountStr);
             customer.getDigitalWallet().withdraw(amount);
@@ -41,13 +49,12 @@ public class WalletPresenter {
         } catch (NumberFormatException e) {
             view.showToast("Παρακαλώ εισάγετε έγκυρο ποσό.");
         } catch (IllegalStateException e) {
-            // Εδώ πιάνουμε το exception αν δεν υπάρχει επαρκές υπόλοιπο
             view.showToast("Ανεπαρκές υπόλοιπο!");
         }
     }
 
     private void updateBalanceDisplay() {
-        if (view != null) {
+        if (view != null && customer != null) {
             String formattedBalance = String.format("%.2f €", customer.getDigitalWallet().getBalance());
             view.setBalance(formattedBalance);
         }

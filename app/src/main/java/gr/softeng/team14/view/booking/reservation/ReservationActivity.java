@@ -1,5 +1,6 @@
 package gr.softeng.team14.view.booking.reservation;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -14,13 +15,13 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
 import gr.softeng.team14.R;
+import gr.softeng.team14.view.booking.reservation.completed.CompletedActivity; // <--- ΠΡΟΣΘΗΚΗ
 
 public class ReservationActivity extends AppCompatActivity implements ReservationView {
 
     private ReservationViewModel viewModel;
     private ReservationPresenter presenter;
 
-    // UI Elements
     private TextView tvPCInfo;
     private EditText etDuration;
     private Button btnConfirm;
@@ -37,28 +38,27 @@ public class ReservationActivity extends AppCompatActivity implements Reservatio
             return insets;
         });
 
-        // 1. UI Initialization (Σύνδεση με το XML)
+
         tvPCInfo = findViewById(R.id.tvPCInfo);
         etDuration = findViewById(R.id.etDuration);
         btnConfirm = findViewById(R.id.btnConfirmReservation);
 
-        // 2. MVP & ViewModel Init
+
         viewModel = new ViewModelProvider(this).get(ReservationViewModel.class);
         presenter = viewModel.getPresenter();
         presenter.setView(this);
 
-        // 3. Λήψη δεδομένων και φόρτωση
-        // Το "PC_ID" πρέπει να είναι το ίδιο key που έβαλες στο intent στον Adapter
+
         int pcId = getIntent().getIntExtra("PC_ID", -1);
         presenter.loadPC(pcId);
 
-        // 4. Listeners
+
         btnConfirm.setOnClickListener(v -> {
             presenter.confirmReservation(etDuration.getText().toString());
         });
     }
 
-    // --- View Implementation ---
+
 
     @Override
     public void showPCInfo(String pcName) {
@@ -77,6 +77,15 @@ public class ReservationActivity extends AppCompatActivity implements Reservatio
 
     @Override
     public void finishActivity() {
-        finish(); // Κλείνει το Activity
+        finish();
+    }
+
+    @Override
+    public void navigateToCompleted(String message) {
+
+        Intent intent = new Intent(this, CompletedActivity.class);
+        intent.putExtra("MESSAGE", message);
+        startActivity(intent);
+        finish();
     }
 }

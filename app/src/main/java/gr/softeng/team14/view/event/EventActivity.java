@@ -26,7 +26,7 @@ public class EventActivity extends AppCompatActivity implements EventView {
         recyclerView = findViewById(R.id.recyclerViewEvents);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        // MVP Init
+
         viewModel = new ViewModelProvider(this).get(EventViewModel.class);
         presenter = viewModel.getPresenter();
         presenter.setView(this);
@@ -34,7 +34,6 @@ public class EventActivity extends AppCompatActivity implements EventView {
 
     @Override
     public void displayEvents(List<Event> events) {
-        // Δημιουργούμε τον Adapter περνώντας του τη λίστα ΚΑΙ τι να κάνει στο κλικ (καλεί τον Presenter)
         EventAdapter adapter = new EventAdapter(events, event -> presenter.onEventSelected(event));
         recyclerView.setAdapter(adapter);
     }

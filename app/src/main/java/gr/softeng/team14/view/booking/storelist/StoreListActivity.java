@@ -28,7 +28,7 @@ public class StoreListActivity extends AppCompatActivity implements StoreListVie
         recyclerView = findViewById(R.id.recyclerViewStores);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        // MVP Initialization
+
         viewModel = new ViewModelProvider(this).get(StoreListViewModel.class);
         presenter = viewModel.getPresenter();
         presenter.setView(this);
@@ -36,7 +36,7 @@ public class StoreListActivity extends AppCompatActivity implements StoreListVie
 
     @Override
     public void showStoreList(List<Store> stores) {
-        // Δημιουργία Adapter με listener που καλεί τον Presenter
+
         StoreAdapter adapter = new StoreAdapter(stores, position -> {
             presenter.onStoreSelected(position);
         });

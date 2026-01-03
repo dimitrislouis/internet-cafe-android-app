@@ -24,7 +24,7 @@ public class LoginActivity extends AppCompatActivity implements LoginView {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        // Αρχικοποίηση MVP + ViewModel όπως στο πρότυπο
+
         viewModel = new ViewModelProvider(this).get(LoginViewModel.class);
         presenter = viewModel.getPresenter();
         presenter.setView(this);
@@ -33,7 +33,7 @@ public class LoginActivity extends AppCompatActivity implements LoginView {
         etPass = findViewById(R.id.etPassword);
         Button btnLogin = findViewById(R.id.btnLogin);
 
-        // Όταν πατηθεί το κουμπί, καλούμε τον Presenter
+
         btnLogin.setOnClickListener(v -> {
             presenter.login(
                     etUser.getText().toString(),
@@ -42,13 +42,11 @@ public class LoginActivity extends AppCompatActivity implements LoginView {
         });
     }
 
-    // Υλοποίηση των μεθόδων του Interface (LoginView)
+
 
     @Override
     public void showLoginSuccess() {
         startActivity(new Intent(this, MainActivity.class));
-        // Προαιρετικά finish() αν δεν θες ο χρήστης να γυρίσει πίσω στο login
-        // finish();
     }
 
     @Override

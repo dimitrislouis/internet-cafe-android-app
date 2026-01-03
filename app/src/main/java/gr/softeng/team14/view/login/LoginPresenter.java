@@ -1,24 +1,37 @@
 package gr.softeng.team14.view.login;
 
+import gr.softeng.team14.dao.CustomerDAO;
 import gr.softeng.team14.domain.Customer;
-import gr.softeng.team14.domain.memory.MemoryRepository;
+import gr.softeng.team14.memorydao.MemoryCustomerDAO;
+import gr.softeng.team14.util.Session; // <--- Import
 
 public class LoginPresenter {
 
     private LoginView view;
+    private CustomerDAO customerDAO;
+
+    public LoginPresenter() {
+        this.customerDAO = new MemoryCustomerDAO();
+    }
 
     public void setView(LoginView view) {
         this.view = view;
     }
 
     public void login(String username, String password) {
-        // Η λογική ελέγχου μεταφέρθηκε εδώ
-        Customer c = MemoryRepository.getInstance().getCurrentCustomer();
+        Customer attachedCustomer = customerDAO.findByUsername(username);
 
-        if (c.getUsername().equals(username) && c.getPassword().equals(password)) {
+        if (attachedCustomer == null) {
+            view.showLoginError("Ο χρήστης δεν βρέθηκε.");
+            return;
+        }
+
+        if (attachedCustomer.getPassword().equals(password)) {
+            Session.getInstance().setLoggedCustomer(attachedCustomer);
+
             view.showLoginSuccess();
         } else {
-            view.showLoginError("Λάθος στοιχεία");
+            view.showLoginError("Λάθος κωδικός πρόσβασης.");
         }
     }
 }

@@ -1,12 +1,20 @@
 package gr.softeng.team14.view.booking.storelist;
 
 import java.util.List;
+
+import gr.softeng.team14.dao.StoreDAO;
 import gr.softeng.team14.domain.Store;
-import gr.softeng.team14.domain.memory.MemoryRepository;
+import gr.softeng.team14.memorydao.MemoryStoreDAO;
 
 public class StoreListPresenter {
 
     private StoreListView view;
+    private StoreDAO storeDAO;
+
+    public StoreListPresenter() {
+
+        this.storeDAO = new MemoryStoreDAO();
+    }
 
     public void setView(StoreListView view) {
         this.view = view;
@@ -14,15 +22,16 @@ public class StoreListPresenter {
     }
 
     private void loadStores() {
-        List<Store> stores = MemoryRepository.getInstance().getStores();
+
+        List<Store> stores = storeDAO.findAll();
+
         if (view != null) {
             view.showStoreList(stores);
         }
     }
 
     public void onStoreSelected(int index) {
-        // Εδώ θα μπορούσαμε να κάνουμε ελέγχους (π.χ. αν είναι ανοιχτό το κατάστημα)
-        // Προς το παρόν απλά προχωράμε στην κράτηση
+
         if (view != null) {
             view.navigateToBooking(index);
         }

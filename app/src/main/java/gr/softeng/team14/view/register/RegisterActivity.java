@@ -19,7 +19,7 @@ public class RegisterActivity extends AppCompatActivity implements RegisterView 
     private RegisterViewModel viewModel;
     private RegisterPresenter presenter;
 
-    // Δήλωση όλων των UI elements
+
     private EditText edtName, edtSurname, edtPhone, edtEmail;
     private EditText edtStreet, edtCity, edtZip;
     private EditText edtUsername, edtPassword, edtConfirmPassword;
@@ -37,12 +37,12 @@ public class RegisterActivity extends AppCompatActivity implements RegisterView 
             return insets;
         });
 
-        // 1. MVP Init
+
         viewModel = new ViewModelProvider(this).get(RegisterViewModel.class);
         presenter = viewModel.getPresenter();
         presenter.setView(this);
 
-        // 2. Σύνδεση με το XML (Binding)
+
         edtName = findViewById(R.id.edtRegisterName);
         edtSurname = findViewById(R.id.edtRegisterSurname);
         edtPhone = findViewById(R.id.edtRegisterPhoneNum);
@@ -58,7 +58,7 @@ public class RegisterActivity extends AppCompatActivity implements RegisterView 
 
         btnSignup = findViewById(R.id.btnRegisterSignup);
 
-        // 3. Listener κουμπιού
+
         btnSignup.setOnClickListener(v -> {
             presenter.signUp(
                     edtName.getText().toString().trim(),
@@ -75,7 +75,7 @@ public class RegisterActivity extends AppCompatActivity implements RegisterView 
         });
     }
 
-    // --- View Implementation ---
+
 
     @Override
     public void showSuccessMessage(String message) {

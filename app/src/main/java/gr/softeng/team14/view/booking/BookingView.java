@@ -8,6 +8,6 @@ public interface BookingView {
     void showError(String message);
     void showSuccessMessage(String message);
 
-    // ΝΕΟ: Μέθοδος για μετάβαση στην κράτηση
+
     void navigateToReservation(int pcId);
 }

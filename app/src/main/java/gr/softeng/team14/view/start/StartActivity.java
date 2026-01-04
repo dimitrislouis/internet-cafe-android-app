@@ -21,16 +21,16 @@ public class StartActivity extends AppCompatActivity implements StartView {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_start);
 
-        // 1. MVP Initialization
+
         viewModel = new ViewModelProvider(this).get(StartViewModel.class);
         presenter = viewModel.getPresenter();
-        presenter.setView(this); // Εδώ καλείται και η αρχικοποίηση δεδομένων
+        presenter.setView(this);
 
-        // 2. UI Setup
+
         Button btnLogin = findViewById(R.id.btnStartLogin);
         Button btnRegister = findViewById(R.id.btnStartRegister);
 
-        // 3. Listeners
+
         btnLogin.setOnClickListener(v -> presenter.onLoginPressed());
         btnRegister.setOnClickListener(v -> presenter.onRegisterPressed());
     }

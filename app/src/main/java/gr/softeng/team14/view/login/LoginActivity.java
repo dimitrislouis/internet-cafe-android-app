@@ -35,9 +35,9 @@ public class LoginActivity extends AppCompatActivity implements LoginView {
 
     @Override
     public void navigateToCustomerHome() {
-        // Μετάβαση στον κατάλογο (MainActivity) για τους πελάτες
+
         Intent intent = new Intent(this, MainActivity.class);
-        // Καθαρίζουμε το stack για να μην γυρίσει πίσω στο login με back
+
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(intent);
         finish();
@@ -45,7 +45,7 @@ public class LoginActivity extends AppCompatActivity implements LoginView {
 
     @Override
     public void navigateToAdminHome() {
-        // Μετάβαση στο Admin Panel
+
         Intent intent = new Intent(this, AdminActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(intent);

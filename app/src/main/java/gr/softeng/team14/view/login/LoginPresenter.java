@@ -24,7 +24,7 @@ public class LoginPresenter {
     }
 
     public void login(String username, String password) {
-        // 1. Έλεγχος αν είναι Πελάτης
+
         Customer customer = customerDAO.findByUsername(username);
         if (customer != null && customer.getPassword().equals(password)) {
             Session.getInstance().setLoggedUser(customer);
@@ -32,7 +32,7 @@ public class LoginPresenter {
             return;
         }
 
-        // 2. Έλεγχος αν είναι Ιδιοκτήτης
+
         Owner owner = ownerDAO.findByUsername(username);
         if (owner != null && owner.getPassword().equals(password)) {
             Session.getInstance().setLoggedUser(owner);

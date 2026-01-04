@@ -7,4 +7,6 @@ public interface MainView {
     void navigateToStoreList();
     void navigateToWallet();
     void navigateToEvents();
+    void navigateToHistory(); // <--- ΝΕΟ
+    void navigateToLogin();
 }

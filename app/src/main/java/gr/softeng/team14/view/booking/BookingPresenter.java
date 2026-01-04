@@ -1,7 +1,6 @@
 package gr.softeng.team14.view.booking;
 
 import java.util.List;
-
 import gr.softeng.team14.dao.StoreDAO;
 import gr.softeng.team14.domain.PC;
 import gr.softeng.team14.domain.Store;
@@ -23,7 +22,6 @@ public class BookingPresenter {
     public void loadPCs(int storeIndex) {
         try {
             List<Store> stores = storeDAO.findAll();
-
             if (storeIndex >= 0 && storeIndex < stores.size()) {
                 Store store = stores.get(storeIndex);
                 view.showPCList(store.getPCList());
@@ -35,7 +33,7 @@ public class BookingPresenter {
         }
     }
 
-    // ΝΕΟ: Όταν επιλεγεί ένα PC, λέμε στο View να αλλάξει οθόνη
+
     public void onPCSelected(PC pc) {
         if (view != null) {
             view.navigateToReservation(pc.getID());

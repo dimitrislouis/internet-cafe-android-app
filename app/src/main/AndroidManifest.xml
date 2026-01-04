@@ -34,6 +34,7 @@
         <activity android:name=".view.admin.AdminActivity" android:exported="true" />
         <activity android:name=".view.admin.event.AddEventActivity" android:exported="true" />
         <activity android:name=".view.admin.stats.StatisticsActivity" android:exported="true" />
+        <activity android:name=".view.history.ReservationHistoryActivity" android:exported="true" />
 
     </application>
 

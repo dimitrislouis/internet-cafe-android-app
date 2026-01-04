@@ -18,7 +18,7 @@ public class MemoryInitializer extends Initializer {
 
     @Override
     public void eraseData() {
-        // Καθαρισμός όλων των λιστών στη μνήμη
+
         getStoreDAO().findAll().forEach(store -> getStoreDAO().delete(store));
         getCustomerDAO().findAll().forEach(customer -> getCustomerDAO().delete(customer));
         getEventDAO().findAll().forEach(event -> getEventDAO().delete(event));
@@ -27,18 +27,22 @@ public class MemoryInitializer extends Initializer {
 
     @Override
     public void prepareData() {
-        // --- 1. Δημιουργία Καταστήματος & PC ---
-        Address addr = new Address("Σταδίου", 5, "Αθήνα", "10559");
-        Store store1 = new Store(addr, "09:00 - 23:00");
 
-        // Προσθήκη PC
-        store1.getPCList().add(new PC(store1, 1)); // PC 1 (Διαθέσιμο)
 
-        PC busyPC = new PC(store1, 2);
-        busyPC.setAvailable(false);
-        store1.getPCList().add(busyPC); // PC 2 (Μη διαθέσιμο)
+        Address addr1 = new Address("Σταδίου", 5, "Αθήνα", "10559");
+        Store store1 = new Store(addr1, "09:00 - 23:00");
 
-        // --- 2. Δημιουργία Event ---
+
+        for (int i = 1; i <= 10; i++) {
+            PC pc = new PC(store1, i);
+
+            if (i == 2) {
+                pc.setAvailable(false);
+            }
+            store1.getPCList().add(pc);
+        }
+
+
         Event lolTourney = new Event(
                 "LoL Tournament",
                 "Accounts Level 30+",
@@ -47,33 +51,49 @@ public class MemoryInitializer extends Initializer {
                 "17:00",
                 store1
         );
-
-        // Σύνδεση Event με Store και αποθήκευση
         store1.getEventList().add(lolTourney);
         getEventDAO().save(lolTourney);
-
-        // Αποθήκευση Καταστήματος
         getStoreDAO().save(store1);
 
 
-        // --- 3. Δημιουργία Χρηστών ---
 
-        // Α. Ιδιοκτήτης (Admin)
+        Address addr2 = new Address("Κηφισίας", 120, "Μαρούσι", "15125");
+        Store store2 = new Store(addr2, "10:00 - 02:00");
+
+
+        for (int i = 11; i <= 20; i++) {
+            store2.getPCList().add(new PC(store2, i));
+        }
+        getStoreDAO().save(store2);
+
+
+
+        Address addr3 = new Address("Μεταξά", 15, "Γλυφάδα", "16675");
+        Store store3 = new Store(addr3, "24 Ωρες");
+
+
+        for (int i = 21; i <= 30; i++) {
+            store3.getPCList().add(new PC(store3, i));
+        }
+        getStoreDAO().save(store3);
+
+
+
         Owner owner = new Owner("admin", "admin123", "owner@test.gr", "Ιδιοκτήτης Καταστήματος");
         getOwnerDAO().save(owner);
 
-        // Β. Πελάτης 1 (user1)
-        Customer c1 = new Customer("user1", "1234", "user1@test.gr", "Νίκος Παππάς", addr);
+
+        Customer c1 = new Customer("user1", "1234", "user1@test.gr", "Νίκος Παππάς", addr1);
         c1.getDigitalWallet().deposit(50.0); // Αρχικό υπόλοιπο 50€
         getCustomerDAO().save(c1);
 
-        // Γ. Πελάτης 2 (user2)
-        Customer c2 = new Customer("user2", "1234", "user2@test.gr", "Μαρία Παπαδοπούλου", addr);
+
+        Customer c2 = new Customer("user2", "1234", "user2@test.gr", "Μαρία Παπαδοπούλου", addr1);
         c2.getDigitalWallet().deposit(100.0); // Αρχικό υπόλοιπο 100€
         getCustomerDAO().save(c2);
     }
 
-    // --- Helper Methods για πρόσβαση στα DAOs ---
+
 
     private CustomerDAO getCustomerDAO() {
         return new MemoryCustomerDAO();

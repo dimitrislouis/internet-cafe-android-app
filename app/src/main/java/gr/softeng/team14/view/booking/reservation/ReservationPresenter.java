@@ -8,7 +8,7 @@ import gr.softeng.team14.domain.Customer;
 import gr.softeng.team14.domain.PC;
 import gr.softeng.team14.domain.Reservation;
 import gr.softeng.team14.domain.Store;
-import gr.softeng.team14.domain.User; // <--- Προσθήκη Import
+import gr.softeng.team14.domain.User;
 import gr.softeng.team14.memorydao.MemoryStoreDAO;
 import gr.softeng.team14.util.Session;
 
@@ -73,8 +73,7 @@ public class ReservationPresenter {
             return;
         }
 
-        // --- ΔΙΟΡΘΩΣΗ ΓΡΑΜΜΗΣ 80 ---
-        // Παίρνουμε τον χρήστη ως User και κάνουμε cast σε Customer
+
         User loggedUser = Session.getInstance().getLoggedUser();
 
         if (loggedUser == null || !(loggedUser instanceof Customer)) {
@@ -83,13 +82,19 @@ public class ReservationPresenter {
         }
 
         Customer customer = (Customer) loggedUser;
-        // ---------------------------
+
 
         Reservation res = new Reservation(LocalDateTime.now(), duration, selectedPC);
         double cost = res.getTotalPrice();
 
         try {
+
             customer.getDigitalWallet().withdraw(cost);
+
+
+            customer.getReservationList().add(res);
+
+
             selectedPC.setAvailable(false);
 
             String successMsg = "Επιτυχία! Χρεώθηκαν " + cost + "€ από το πορτοφόλι σας.";

@@ -41,12 +41,13 @@ public class BookingActivity extends AppCompatActivity implements BookingView {
 
     @Override
     public void showPCList(List<PC> pcList) {
-        // ΔΙΟΡΘΩΣΗ: Καλούμε την onPCSelected αντί για bookPC
+
         adapter = new PCAdapter(pcList, pc -> {
             presenter.onPCSelected(pc);
         });
         recyclerView.setAdapter(adapter);
     }
+
 
     @Override
     public void navigateToReservation(int pcId) {

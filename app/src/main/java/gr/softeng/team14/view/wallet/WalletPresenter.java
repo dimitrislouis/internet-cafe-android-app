@@ -10,7 +10,7 @@ public class WalletPresenter {
     private Customer customer;
 
     public WalletPresenter() {
-        // ΑΛΛΑΓΗ: Παίρνουμε User και κάνουμε cast
+
         User loggedUser = Session.getInstance().getLoggedUser();
 
         if (loggedUser instanceof Customer) {

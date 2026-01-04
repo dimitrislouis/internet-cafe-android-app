@@ -1,6 +1,7 @@
 package gr.softeng.team14.view.wallet;
 
 import gr.softeng.team14.domain.Customer;
+import gr.softeng.team14.domain.User; // <--- Import User
 import gr.softeng.team14.util.Session;
 
 public class WalletPresenter {
@@ -9,14 +10,21 @@ public class WalletPresenter {
     private Customer customer;
 
     public WalletPresenter() {
-        this.customer = Session.getInstance().getLoggedCustomer();
+        // ΑΛΛΑΓΗ: Παίρνουμε User και κάνουμε cast
+        User loggedUser = Session.getInstance().getLoggedUser();
+
+        if (loggedUser instanceof Customer) {
+            this.customer = (Customer) loggedUser;
+        } else {
+            this.customer = null;
+        }
     }
 
     public void setView(WalletView view) {
         this.view = view;
 
         if (customer == null) {
-            view.showToast("Σφάλμα: Δεν βρέθηκε συνδεδεμένος χρήστης.");
+            view.showToast("Σφάλμα: Δεν βρέθηκε συνδεδεμένος πελάτης.");
             return;
         }
 

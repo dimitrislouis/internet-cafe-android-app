@@ -6,5 +6,8 @@ import gr.softeng.team14.domain.PC;
 public interface BookingView {
     void showPCList(List<PC> pcList);
     void showError(String message);
-    void showSuccessMessage(String message); // <--- ΝΕΟ
+    void showSuccessMessage(String message);
+
+    // ΝΕΟ: Μέθοδος για μετάβαση στην κράτηση
+    void navigateToReservation(int pcId);
 }

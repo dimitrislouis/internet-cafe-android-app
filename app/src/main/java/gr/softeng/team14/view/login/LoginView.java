@@ -1,6 +1,7 @@
 package gr.softeng.team14.view.login;
 
 public interface LoginView {
-    void showLoginSuccess();
+    void navigateToCustomerHome(); // Πάει MainActivity
+    void navigateToAdminHome();    // Πάει AdminActivity (ΝΕΟ)
     void showLoginError(String message);
 }

@@ -15,7 +15,7 @@ import gr.softeng.team14.domain.PC;
 
 public class PCAdapter extends RecyclerView.Adapter<PCAdapter.PCViewHolder> {
 
-
+    // Interface για να στέλνουμε το κλικ πίσω στο Activity
     public interface OnPCBookingListener {
         void onBookClick(PC pc);
     }
@@ -23,7 +23,7 @@ public class PCAdapter extends RecyclerView.Adapter<PCAdapter.PCViewHolder> {
     private List<PC> pcList;
     private OnPCBookingListener listener;
 
-
+    // Constructor που δέχεται τη λίστα ΚΑΙ τον listener
     public PCAdapter(List<PC> pcList, OnPCBookingListener listener) {
         this.pcList = pcList;
         this.listener = listener;
@@ -46,7 +46,7 @@ public class PCAdapter extends RecyclerView.Adapter<PCAdapter.PCViewHolder> {
             holder.btnBook.setText("Κράτηση");
             holder.btnBook.setEnabled(true);
 
-
+            // Όταν πατηθεί, καλούμε τον listener
             holder.btnBook.setOnClickListener(v -> {
                 if (listener != null) {
                     listener.onBookClick(pc);

@@ -13,45 +13,27 @@
         android:theme="@style/Theme.Team14">
 
         <activity
-            android:name=".view.booking.storelist.StoreListActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".view.booking.reservation.completed.CompletedActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".view.booking.reservation.ReservationActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".view.booking.BookingActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".view.register.RegisterActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".view.wallet.WalletActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".view.login.LoginActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".view.event.EventActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".view.homepage.MainActivity"
+            android:name=".view.start.StartActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity android:name=".view.homepage.MainActivity" android:exported="true" />
+        <activity android:name=".view.login.LoginActivity" android:exported="true" />
+        <activity android:name=".view.register.RegisterActivity" android:exported="true" />
+        <activity android:name=".view.booking.storelist.StoreListActivity" android:exported="true" />
+        <activity android:name=".view.booking.BookingActivity" android:exported="true" />
+        <activity android:name=".view.booking.reservation.ReservationActivity" android:exported="true" />
+        <activity android:name=".view.booking.reservation.completed.CompletedActivity" android:exported="true" />
+        <activity android:name=".view.wallet.WalletActivity" android:exported="true" />
+        <activity android:name=".view.event.EventActivity" android:exported="true" />
+
+        <activity android:name=".view.admin.AdminActivity" android:exported="true" />
+        <activity android:name=".view.admin.event.AddEventActivity" android:exported="true" />
+        <activity android:name=".view.admin.stats.StatisticsActivity" android:exported="true" />
 
     </application>
 

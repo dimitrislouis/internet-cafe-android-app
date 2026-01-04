@@ -1,5 +1,6 @@
 package gr.softeng.team14.view.booking;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -12,6 +13,7 @@ import java.util.List;
 
 import gr.softeng.team14.R;
 import gr.softeng.team14.domain.PC;
+import gr.softeng.team14.view.booking.reservation.ReservationActivity;
 import gr.softeng.team14.view.booking.storelist.pclist.PCAdapter;
 
 public class BookingActivity extends AppCompatActivity implements BookingView {
@@ -39,12 +41,18 @@ public class BookingActivity extends AppCompatActivity implements BookingView {
 
     @Override
     public void showPCList(List<PC> pcList) {
-
+        // ΔΙΟΡΘΩΣΗ: Καλούμε την onPCSelected αντί για bookPC
         adapter = new PCAdapter(pcList, pc -> {
-
-            presenter.bookPC(pc);
+            presenter.onPCSelected(pc);
         });
         recyclerView.setAdapter(adapter);
+    }
+
+    @Override
+    public void navigateToReservation(int pcId) {
+        Intent intent = new Intent(this, ReservationActivity.class);
+        intent.putExtra("PC_ID", pcId);
+        startActivity(intent);
     }
 
     @Override
@@ -52,11 +60,9 @@ public class BookingActivity extends AppCompatActivity implements BookingView {
         Toast.makeText(this, message, Toast.LENGTH_LONG).show();
     }
 
-
     @Override
     public void showSuccessMessage(String message) {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
-
         if (adapter != null) {
             adapter.notifyDataSetChanged();
         }

@@ -8,6 +8,7 @@ import gr.softeng.team14.domain.Customer;
 import gr.softeng.team14.domain.PC;
 import gr.softeng.team14.domain.Reservation;
 import gr.softeng.team14.domain.Store;
+import gr.softeng.team14.domain.User; // <--- Προσθήκη Import
 import gr.softeng.team14.memorydao.MemoryStoreDAO;
 import gr.softeng.team14.util.Session;
 
@@ -18,7 +19,6 @@ public class ReservationPresenter {
     private StoreDAO storeDAO;
 
     public ReservationPresenter() {
-
         this.storeDAO = new MemoryStoreDAO();
     }
 
@@ -26,11 +26,9 @@ public class ReservationPresenter {
         this.view = view;
     }
 
-
     public void loadPC(int pcId) {
         boolean found = false;
         List<Store> stores = storeDAO.findAll();
-
 
         for (Store store : stores) {
             for (PC pc : store.getPCList()) {
@@ -50,7 +48,6 @@ public class ReservationPresenter {
             view.finishActivity();
         }
     }
-
 
     public void confirmReservation(String durationStr) {
         if (selectedPC == null) {
@@ -76,24 +73,24 @@ public class ReservationPresenter {
             return;
         }
 
+        // --- ΔΙΟΡΘΩΣΗ ΓΡΑΜΜΗΣ 80 ---
+        // Παίρνουμε τον χρήστη ως User και κάνουμε cast σε Customer
+        User loggedUser = Session.getInstance().getLoggedUser();
 
-        Customer customer = Session.getInstance().getLoggedCustomer();
-
-        if (customer == null) {
-            view.showError("Σφάλμα: Δεν βρέθηκε συνδεδεμένος χρήστης.");
+        if (loggedUser == null || !(loggedUser instanceof Customer)) {
+            view.showError("Σφάλμα: Δεν βρέθηκε έγκυρος λογαριασμός πελάτη.");
             return;
         }
+
+        Customer customer = (Customer) loggedUser;
+        // ---------------------------
 
         Reservation res = new Reservation(LocalDateTime.now(), duration, selectedPC);
         double cost = res.getTotalPrice();
 
         try {
-
             customer.getDigitalWallet().withdraw(cost);
-
-
             selectedPC.setAvailable(false);
-
 
             String successMsg = "Επιτυχία! Χρεώθηκαν " + cost + "€ από το πορτοφόλι σας.";
             view.navigateToCompleted(successMsg);

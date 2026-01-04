@@ -1,10 +1,10 @@
 package gr.softeng.team14.util;
 
-import gr.softeng.team14.domain.Customer;
+import gr.softeng.team14.domain.User; // Αλλαγή σε User
 
 public class Session {
     private static Session instance;
-    private Customer loggedCustomer;
+    private User loggedUser; // Αλλαγή σε User
 
     private Session() {}
 
@@ -15,19 +15,19 @@ public class Session {
         return instance;
     }
 
-    public void setLoggedCustomer(Customer customer) {
-        this.loggedCustomer = customer;
+    public void setLoggedUser(User user) {
+        this.loggedUser = user;
     }
 
-    public Customer getLoggedCustomer() {
-        return loggedCustomer;
+    public User getLoggedUser() {
+        return loggedUser;
     }
 
     public void logout() {
-        this.loggedCustomer = null;
+        this.loggedUser = null;
     }
 
     public boolean isLoggedIn() {
-        return loggedCustomer != null;
+        return loggedUser != null;
     }
 }

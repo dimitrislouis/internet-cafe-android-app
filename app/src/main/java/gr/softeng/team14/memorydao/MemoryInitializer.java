@@ -14,8 +14,16 @@ import gr.softeng.team14.domain.Owner;
 import gr.softeng.team14.domain.PC;
 import gr.softeng.team14.domain.Store;
 
+/**
+ * Κλάση υπεύθυνη για την αρχικοποίηση δεδομένων στη μνήμη (Mock Data).
+ * Δημιουργεί καταστήματα, PC, πελάτες και events ώστε η εφαρμογή να μην είναι άδεια
+ * κατά την πρώτη εκτέλεση.
+ */
 public class MemoryInitializer extends Initializer {
 
+    /**
+     * Διαγράφει όλα τα δεδομένα από τη μνήμη.
+     */
     @Override
     public void eraseData() {
 
@@ -24,7 +32,13 @@ public class MemoryInitializer extends Initializer {
         getEventDAO().findAll().forEach(event -> getEventDAO().delete(event));
         getOwnerDAO().findAll().forEach(owner -> getOwnerDAO().delete(owner));
     }
-
+    /**
+     * Δημιουργεί τα αρχικά δεδομένα δοκιμής.
+     * 3 Καταστήματα (Αθήνα, Μαρούσι, Γλυφάδα) με υπολογιστές.
+     * 1 Event (LoL Tournament).
+     * 1 Ιδιοκτήτη (admin).
+     * 2 Πελάτες (user1, user2) με αρχικό χρηματικό υπόλοιπο.
+     */
     @Override
     public void prepareData() {
 

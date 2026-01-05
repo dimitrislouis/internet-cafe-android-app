@@ -5,6 +5,9 @@ import java.util.List;
 import gr.softeng.team14.dao.EventDAO;
 import gr.softeng.team14.domain.Event;
 
+/**
+ * Υλοποίηση του DAO για τα Εvent.
+ */
 public class MemoryEventDAO implements EventDAO {
     protected static List<Event> entities = new ArrayList<>();
 

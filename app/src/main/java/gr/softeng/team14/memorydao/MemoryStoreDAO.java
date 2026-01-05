@@ -5,6 +5,10 @@ import java.util.List;
 import gr.softeng.team14.dao.StoreDAO;
 import gr.softeng.team14.domain.Store;
 
+/**
+ * Υλοποίηση του DAO για τα καταστήματα (Store).
+ * Τα δεδομένα αποθηκεύονται σε μια στατική λίστα, η οποία χάνεται όταν τερματιστεί η εφαρμογή.
+ */
 public class MemoryStoreDAO implements StoreDAO {
     protected static List<Store> entities = new ArrayList<>();
 

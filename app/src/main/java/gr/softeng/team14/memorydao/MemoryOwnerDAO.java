@@ -5,6 +5,9 @@ import java.util.List;
 import gr.softeng.team14.dao.OwnerDAO;
 import gr.softeng.team14.domain.Owner;
 
+/**
+ * Υλοποίηση του DAO για τους ιδιοκτήτες (Owner).
+ */
 public class MemoryOwnerDAO implements OwnerDAO {
     protected static List<Owner> entities = new ArrayList<>();
 
@@ -25,6 +28,11 @@ public class MemoryOwnerDAO implements OwnerDAO {
         return new ArrayList<>(entities);
     }
 
+    /**
+     * Αναζητά ιδιοκτήτη με βάση το username.
+     * @param username Το όνομα χρήστη προς αναζήτηση.
+     * @return Το αντικείμενο Owner αν βρεθεί, αλλιώς null.
+     */
     @Override
     public Owner findByUsername(String username) {
         for (Owner owner : entities) {

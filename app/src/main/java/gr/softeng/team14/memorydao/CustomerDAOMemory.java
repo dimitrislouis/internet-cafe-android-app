@@ -1,6 +1,8 @@
 package gr.softeng.team14.memorydao;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 import gr.softeng.team14.dao.CustomerDAO;
 import gr.softeng.team14.domain.Customer;
@@ -30,5 +32,25 @@ public class CustomerDAOMemory implements CustomerDAO {
     }
     public ArrayList<Customer> getCustomers(){
         return customers;
+    }
+
+    @Override
+    public Customer findByUsername(String username) {
+        return null;
+    }
+
+    @Override
+    public void save(Customer entity) {
+
+    }
+
+    @Override
+    public void delete(Customer entity) {
+
+    }
+
+    @Override
+    public List<Customer> findAll() {
+        return Collections.emptyList();
     }
 }

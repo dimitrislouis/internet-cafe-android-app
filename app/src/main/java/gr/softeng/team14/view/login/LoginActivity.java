@@ -5,26 +5,23 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
-
 import gr.softeng.team14.R;
+import gr.softeng.team14.view.admin.AdminActivity;
 import gr.softeng.team14.view.homepage.MainActivity;
 
 public class LoginActivity extends AppCompatActivity implements LoginView {
 
     private LoginViewModel viewModel;
     private LoginPresenter presenter;
-    private EditText etUser;
-    private EditText etPass;
+    private EditText etUser, etPass;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        // Αρχικοποίηση MVP + ViewModel όπως στο πρότυπο
         viewModel = new ViewModelProvider(this).get(LoginViewModel.class);
         presenter = viewModel.getPresenter();
         presenter.setView(this);
@@ -33,22 +30,26 @@ public class LoginActivity extends AppCompatActivity implements LoginView {
         etPass = findViewById(R.id.etPassword);
         Button btnLogin = findViewById(R.id.btnLogin);
 
-        // Όταν πατηθεί το κουμπί, καλούμε τον Presenter
-        btnLogin.setOnClickListener(v -> {
-            presenter.login(
-                    etUser.getText().toString(),
-                    etPass.getText().toString()
-            );
-        });
+        btnLogin.setOnClickListener(v -> presenter.login(etUser.getText().toString(), etPass.getText().toString()));
     }
 
-    // Υλοποίηση των μεθόδων του Interface (LoginView)
+    @Override
+    public void navigateToCustomerHome() {
+
+        Intent intent = new Intent(this, MainActivity.class);
+
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
+        finish();
+    }
 
     @Override
-    public void showLoginSuccess() {
-        startActivity(new Intent(this, MainActivity.class));
-        // Προαιρετικά finish() αν δεν θες ο χρήστης να γυρίσει πίσω στο login
-        // finish();
+    public void navigateToAdminHome() {
+
+        Intent intent = new Intent(this, AdminActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
+        finish();
     }
 
     @Override

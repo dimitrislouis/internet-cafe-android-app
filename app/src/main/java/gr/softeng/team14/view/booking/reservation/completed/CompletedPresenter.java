@@ -8,9 +8,7 @@ public class CompletedPresenter {
         this.view = view;
     }
 
-    /**
-     * Καλείται κατά την εκκίνηση για να εμφανίσει το μήνυμα.
-     */
+
     public void loadConfirmation(String message) {
         if (message == null || message.isEmpty()) {
             view.showTransactionInfo("Η κράτηση ολοκληρώθηκε επιτυχώς!");
@@ -19,9 +17,7 @@ public class CompletedPresenter {
         }
     }
 
-    /**
-     * Καλείται όταν πατηθεί το κουμπί επιστροφής.
-     */
+
     public void onReturnPressed() {
         view.navigateHome();
     }

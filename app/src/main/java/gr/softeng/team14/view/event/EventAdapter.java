@@ -13,7 +13,6 @@ import gr.softeng.team14.domain.Event;
 
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
 
-    // Interface για να επικοινωνούμε με το Activity
     public interface OnEventClickListener {
         void onEventClick(Event event);
     }
@@ -36,9 +35,17 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     @Override
     public void onBindViewHolder(@NonNull EventViewHolder holder, int position) {
         Event event = eventList.get(position);
+
+
         holder.txtTitle.setText(event.getTitle());
 
-        // Αντί να ανοίγουμε Dialog εδώ, καλούμε τον listener
+
+        if (event.getDate() != null) {
+            holder.txtDate.setText(event.getDate().toString().replace("T", " "));
+        } else {
+            holder.txtDate.setText("N/A");
+        }
+
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onEventClick(event);
@@ -51,9 +58,12 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
 
     static class EventViewHolder extends RecyclerView.ViewHolder {
         TextView txtTitle;
+        TextView txtDate;
+
         public EventViewHolder(View itemView) {
             super(itemView);
             txtTitle = itemView.findViewById(R.id.eventTitle);
+            txtDate = itemView.findViewById(R.id.eventDate);
         }
     }
 }

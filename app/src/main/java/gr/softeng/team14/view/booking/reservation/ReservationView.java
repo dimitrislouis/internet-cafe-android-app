@@ -5,4 +5,6 @@ public interface ReservationView {
     void showSuccessMessage(String message);
     void showError(String message);
     void finishActivity();
+
+    void navigateToCompleted(String message);
 }

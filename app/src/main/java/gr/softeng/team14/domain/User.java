@@ -1,5 +1,7 @@
 package gr.softeng.team14.domain;
 
+import java.util.Objects;
+
 public class User {
 
 
@@ -15,14 +17,18 @@ public class User {
     private String password;
 
 
-
+    @Override
     public boolean equals(Object object) {
         if (object == null || getClass() != object.getClass()) return false;
         if (!super.equals(object)) return false;
         User user = (User) object;
-        return java.util.Objects.equals(username, user.username) && java.util.Objects.equals(password, user.password) && java.util.Objects.equals(email, user.email) && java.util.Objects.equals(full_name, user.full_name);
+        return java.util.Objects.equals(username, user.username);
     }
 
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(username);
+    }
 
     private String email;
     private String full_name;

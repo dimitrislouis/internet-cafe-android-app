@@ -1,16 +1,19 @@
 package gr.softeng.team14.view.register;
 
+import gr.softeng.team14.dao.UserDAO;
 import gr.softeng.team14.domain.Address;
 import gr.softeng.team14.domain.Customer;
-import gr.softeng.team14.domain.memory.MemoryRepository;
+import gr.softeng.team14.domain.User;
+import gr.softeng.team14.memorydao.CustomerDAOMemory;
+import gr.softeng.team14.memorydao.UserDAOMemory;
 
 public class RegisterPresenter {
 
     private RegisterView view;
-    private MemoryRepository repository;
+    private UserDAO userDAO;
 
     public RegisterPresenter() {
-        this.repository = MemoryRepository.getInstance();
+        this.userDAO = UserDAOMemory.getInstance();
     }
 
     public void setView(RegisterView view) {
@@ -22,20 +25,29 @@ public class RegisterPresenter {
                        String street, String num, String city, String zip,
                        String username, String password, String confirmPassword) {
 
-        // 1. Έλεγχος Υποχρεωτικών Πεδίων
+
         if (name.isEmpty() || surname.isEmpty() || email.isEmpty() ||
                 username.isEmpty() || password.isEmpty() || street.isEmpty() || num.isEmpty() || city.isEmpty() || zip.isEmpty()) {
             view.showError("Παρακαλώ συμπληρώστε ολα τα υποχρεωτικά πεδία");
             return;
         }
 
-        // 2. Έλεγχος αν ταιριάζουν οι κωδικοί
+        if (userDAO.usernameExists(username)) {
+            view.showError("Το username χρησιμοποιείται ήδη.");
+            return;
+        }
+
+        if (userDAO.emailExists(email)) {
+            view.showError("Το email χρησιμοποιείται ήδη.");
+            return;
+        }
+
         if (!password.equals(confirmPassword)) {
             view.showError("Οι κωδικοί πρόσβασης δεν ταιριάζουν.");
             return;
         }
 
-        // 3. Δημιουργία Address
+
         Address address;
         try {
             int numInt = Integer.parseInt(num.trim());
@@ -56,7 +68,7 @@ public class RegisterPresenter {
 
             // Αποθήκευση στο MemoryRepository
             // ΠΡΟΣΟΧΗ: Βεβαιώσου ότι έχεις προσθέσει τη μέθοδο setCurrentCustomer στο MemoryRepository
-            repository.setCurrentCustomer(newCustomer);
+            userDAO.save(newCustomer);
 
             view.showSuccessMessage("Επιτυχής εγγραφή: " + username);
             view.gotoLogin();

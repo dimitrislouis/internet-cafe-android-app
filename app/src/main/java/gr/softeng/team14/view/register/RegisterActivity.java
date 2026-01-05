@@ -26,6 +26,8 @@ public class RegisterActivity extends AppCompatActivity implements RegisterView 
     private EditText edtName, edtSurname, edtPhone, edtEmail;
     private EditText edtStreet, edtNum, edtCity, edtZip;
     private EditText edtUsername, edtPassword, edtConfirmPassword;
+
+    private TextView txtStatus;
     private Button btnSignup;
 
 
@@ -61,6 +63,8 @@ public class RegisterActivity extends AppCompatActivity implements RegisterView 
         edtPassword = findViewById(R.id.edtRegisterPassword);
         edtConfirmPassword = findViewById(R.id.edtRegisterConfirmPassword);
 
+        txtStatus = findViewById(R.id.txtRegisterError);
+
         btnSignup = findViewById(R.id.btnRegisterSignup);
 
 
@@ -88,14 +92,15 @@ public class RegisterActivity extends AppCompatActivity implements RegisterView 
 
     @Override
     public void showSuccessMessage(String message) {
+        txtStatus.setVisibility(TextView.GONE);
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 
     @Override
     public void showError(String message) {
-        TextView txtstatus = findViewById(R.id.txtRegisterError);
-        txtstatus.setText(message);
-        txtstatus.setVisibility(TextView.VISIBLE);
+        txtStatus = findViewById(R.id.txtRegisterError);
+        txtStatus.setText(message);
+        txtStatus.setVisibility(TextView.VISIBLE);
         //Toast.makeText(this, message, Toast.LENGTH_LONG).show();
     }
     @Override

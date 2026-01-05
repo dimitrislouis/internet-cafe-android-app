@@ -8,7 +8,7 @@ import gr.softeng.team14.domain.Customer;
 import gr.softeng.team14.domain.PC;
 import gr.softeng.team14.domain.Reservation;
 import gr.softeng.team14.domain.Store;
-import gr.softeng.team14.domain.User;
+import gr.softeng.team14.domain.User; // Import User
 import gr.softeng.team14.memorydao.MemoryStoreDAO;
 import gr.softeng.team14.util.Session;
 
@@ -73,28 +73,25 @@ public class ReservationPresenter {
             return;
         }
 
-
+        // ΔΙΟΡΘΩΣΗ: Λήψη User και cast σε Customer
         User loggedUser = Session.getInstance().getLoggedUser();
-
         if (loggedUser == null || !(loggedUser instanceof Customer)) {
             view.showError("Σφάλμα: Δεν βρέθηκε έγκυρος λογαριασμός πελάτη.");
             return;
         }
-
         Customer customer = (Customer) loggedUser;
-
 
         Reservation res = new Reservation(LocalDateTime.now(), duration, selectedPC);
         double cost = res.getTotalPrice();
 
         try {
-
+            // 1. Χρέωση
             customer.getDigitalWallet().withdraw(cost);
 
-
+            // 2. Αποθήκευση στο Ιστορικό
             customer.getReservationList().add(res);
 
-
+            // 3. Ενημέρωση PC
             selectedPC.setAvailable(false);
 
             String successMsg = "Επιτυχία! Χρεώθηκαν " + cost + "€ από το πορτοφόλι σας.";

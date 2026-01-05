@@ -6,6 +6,5 @@ public interface ReservationView {
     void showError(String message);
     void finishActivity();
 
-
     void navigateToCompleted(String message);
 }

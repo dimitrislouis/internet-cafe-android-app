@@ -15,13 +15,14 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
 import gr.softeng.team14.R;
-import gr.softeng.team14.view.booking.reservation.completed.CompletedActivity; // <--- ΠΡΟΣΘΗΚΗ
+import gr.softeng.team14.view.booking.reservation.completed.CompletedActivity;
 
 public class ReservationActivity extends AppCompatActivity implements ReservationView {
 
     private ReservationViewModel viewModel;
     private ReservationPresenter presenter;
 
+    // UI Elements
     private TextView tvPCInfo;
     private EditText etDuration;
     private Button btnConfirm;
@@ -38,27 +39,21 @@ public class ReservationActivity extends AppCompatActivity implements Reservatio
             return insets;
         });
 
-
         tvPCInfo = findViewById(R.id.tvPCInfo);
         etDuration = findViewById(R.id.etDuration);
         btnConfirm = findViewById(R.id.btnConfirmReservation);
-
 
         viewModel = new ViewModelProvider(this).get(ReservationViewModel.class);
         presenter = viewModel.getPresenter();
         presenter.setView(this);
 
-
         int pcId = getIntent().getIntExtra("PC_ID", -1);
         presenter.loadPC(pcId);
-
 
         btnConfirm.setOnClickListener(v -> {
             presenter.confirmReservation(etDuration.getText().toString());
         });
     }
-
-
 
     @Override
     public void showPCInfo(String pcName) {
@@ -80,9 +75,9 @@ public class ReservationActivity extends AppCompatActivity implements Reservatio
         finish();
     }
 
+    // Η υλοποίηση που έλειπε
     @Override
     public void navigateToCompleted(String message) {
-
         Intent intent = new Intent(this, CompletedActivity.class);
         intent.putExtra("MESSAGE", message);
         startActivity(intent);

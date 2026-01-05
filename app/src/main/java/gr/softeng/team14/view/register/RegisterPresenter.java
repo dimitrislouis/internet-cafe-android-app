@@ -21,12 +21,12 @@ public class RegisterPresenter {
 
 
     public void signUp(String name, String surname, String phone, String email,
-                       String street, String city, String zip,
+                       String street,String num, String city, String zip,
                        String username, String password, String confirmPassword) {
 
 
         if (name.isEmpty() || surname.isEmpty() || email.isEmpty() ||
-                username.isEmpty() || password.isEmpty() || street.isEmpty()) {
+                username.isEmpty() || password.isEmpty() || street.isEmpty() || num.isEmpty() || city.isEmpty() || zip.isEmpty()) {
             view.showError("Παρακαλώ συμπληρώστε τα υποχρεωτικά πεδία.");
             return;
         }
@@ -46,7 +46,8 @@ public class RegisterPresenter {
 
         Address address;
         try {
-            address = new Address(street, 0, city, zip);
+            int numInt = Integer.parseInt(num.trim());
+            address = new Address(street, numInt, city, zip);
         } catch (Exception e) {
             view.showError("Σφάλμα στη διεύθυνση: " + e.getMessage());
             return;

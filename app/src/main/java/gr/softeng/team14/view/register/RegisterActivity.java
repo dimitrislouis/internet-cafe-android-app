@@ -3,6 +3,7 @@ package gr.softeng.team14.view.register;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -21,8 +22,9 @@ public class RegisterActivity extends AppCompatActivity implements RegisterView 
 
 
     private EditText edtName, edtSurname, edtPhone, edtEmail;
-    private EditText edtStreet, edtCity, edtZip;
+    private EditText edtStreet, edtNum, edtCity, edtZip;
     private EditText edtUsername, edtPassword, edtConfirmPassword;
+    private TextView txtStatus;
     private Button btnSignup;
 
     @Override
@@ -49,12 +51,15 @@ public class RegisterActivity extends AppCompatActivity implements RegisterView 
         edtEmail = findViewById(R.id.edtRegisterEmailAddress);
 
         edtStreet = findViewById(R.id.edtRegisterAddressStreet);
+        edtNum = findViewById(R.id.edtRegisterAddressNum);
         edtCity = findViewById(R.id.edtRegisterAddressCity);
         edtZip = findViewById(R.id.edtRegisterAddressPostalCode);
 
         edtUsername = findViewById(R.id.edtRegisterUsername);
         edtPassword = findViewById(R.id.edtRegisterPassword);
         edtConfirmPassword = findViewById(R.id.edtRegisterConfirmPassword);
+
+        txtStatus = findViewById(R.id.txtRegisterError);
 
         btnSignup = findViewById(R.id.btnRegisterSignup);
 
@@ -66,6 +71,7 @@ public class RegisterActivity extends AppCompatActivity implements RegisterView 
                     edtPhone.getText().toString().trim(),
                     edtEmail.getText().toString().trim(),
                     edtStreet.getText().toString().trim(),
+                    edtNum.getText().toString().trim(),
                     edtCity.getText().toString().trim(),
                     edtZip.getText().toString().trim(),
                     edtUsername.getText().toString().trim(),
@@ -79,11 +85,15 @@ public class RegisterActivity extends AppCompatActivity implements RegisterView 
 
     @Override
     public void showSuccessMessage(String message) {
+        txtStatus.setVisibility(TextView.GONE);
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 
     @Override
     public void showError(String message) {
+        txtStatus = findViewById(R.id.txtRegisterError);
+        txtStatus.setText(message);
+        txtStatus.setVisibility(TextView.VISIBLE);
         Toast.makeText(this, message, Toast.LENGTH_LONG).show();
     }
 

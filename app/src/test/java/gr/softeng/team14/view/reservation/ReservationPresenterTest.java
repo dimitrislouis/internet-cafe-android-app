@@ -1,4 +1,4 @@
-package gr.softeng.team14.view.booking.reservation;
+package gr.softeng.team14.view.reservation;
 
 import org.junit.Assert;
 import org.junit.Before;
@@ -8,13 +8,24 @@ import gr.softeng.team14.domain.Customer;
 import gr.softeng.team14.memorydao.MemoryCustomerDAO;
 import gr.softeng.team14.memorydao.MemoryInitializer;
 import gr.softeng.team14.util.Session;
+import gr.softeng.team14.view.booking.reservation.ReservationPresenter;
+import gr.softeng.team14.view.booking.reservation.ReservationView;
 
+/**
+ * Κλάση ελέγχου για τον {@link ReservationPresenter}.
+ * Ελέγχει τη διαδικασία κράτησης υπολογιστή, συμπεριλαμβανομένης της χρέωσης
+ * του πορτοφολιού και της ενημέρωσης του ιστορικού κρατήσεων.
+ */
 public class ReservationPresenterTest {
 
     private ReservationPresenter presenter;
     private ReservationViewStub view;
     private Customer customer;
 
+    /**
+     * Αρχικοποίηση περιβάλλοντος.
+     * Συνδέει τον "user1" (με αρχικό υπόλοιπο 50€).
+     */
     @Before
     public void setUp() {
         new MemoryInitializer().prepareData();
@@ -27,6 +38,13 @@ public class ReservationPresenterTest {
         presenter.setView(view);
     }
 
+    /**
+     * Ελέγχει την επιτυχή ολοκλήρωση μιας κράτησης.
+     * Το σενάριο ελέγχει:
+     * Ότι το σωστό ποσό αφαιρείται από το πορτοφόλι (π.χ. 2.50€ για 2 ώρες).
+     * Ότι η κράτηση προστίθεται στη λίστα κρατήσεων του πελάτη.
+     * Ότι εμφανίζεται μήνυμα επιτυχίας στο View.
+     */
     @Test
     public void testReservationSuccess() {
         // Φόρτωση PC #1 (Διαθέσιμο)
@@ -46,6 +64,11 @@ public class ReservationPresenterTest {
         Assert.assertTrue(view.successMsg.contains("Επιτυχία"));
     }
 
+    /**
+     * Ελέγχει τη συμπεριφορά σε περίπτωση ανεπαρκούς υπολοίπου για κράτηση.
+     * Επιβεβαιώνει ότι εμφανίζεται το κατάλληλο μήνυμα σφάλματος όταν το κόστος
+     * της κράτησης υπερβαίνει το διαθέσιμο υπόλοιπο.
+     */
     @Test
     public void testReservationInsufficientFunds() {
         presenter.loadPC(1);
@@ -56,19 +79,5 @@ public class ReservationPresenterTest {
         Assert.assertEquals(1, customer.getReservationList().size());
     }
 
-    private static class ReservationViewStub implements ReservationView {
-        String successMsg = "";
-        String errorMsg = "";
 
-        @Override
-        public void showPCInfo(String pcName) {}
-        @Override
-        public void showSuccessMessage(String message) { successMsg = message; }
-        @Override
-        public void showError(String message) { errorMsg = message; }
-        @Override
-        public void finishActivity() {}
-        @Override
-        public void navigateToCompleted(String message) { successMsg = message; }
-    }
 }

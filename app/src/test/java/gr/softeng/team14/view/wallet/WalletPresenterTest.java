@@ -9,12 +9,21 @@ import gr.softeng.team14.memorydao.MemoryCustomerDAO;
 import gr.softeng.team14.memorydao.MemoryInitializer;
 import gr.softeng.team14.util.Session;
 
+/**
+ * Κλάση ελέγχου για τον {@link WalletPresenter}.
+ * Ελέγχει τις λειτουργίες του ψηφιακού πορτοφολιού, συγκεκριμένα την κατάθεση
+ * και την ανάληψη χρημάτων, καθώς και τους ελέγχους επάρκειας υπολοίπου.
+ */
 public class WalletPresenterTest {
 
     private WalletPresenter presenter;
     private WalletViewStub view;
     private Customer customer;
 
+    /**
+     * Προετοιμασία περιβάλλοντος.
+     * Καθαρίζει τα δεδομένα, τα αρχικοποιεί ξανά και συνδέει τον χρήστη "user1".
+     */
     @Before
     public void setUp() {
         MemoryInitializer initializer = new MemoryInitializer();
@@ -30,6 +39,11 @@ public class WalletPresenterTest {
         presenter.setView(view);
     }
 
+    /**
+     * Ελέγχει τη λειτουργία της κατάθεσης (Deposit).
+     * Επιβεβαιώνει ότι το υπόλοιπο αυξάνεται σωστά μετά από μια κατάθεση
+     * και ότι εμφανίζεται μήνυμα επιτυχίας.
+     */
     @Test
     public void testDeposit() {
         presenter.deposit("20");
@@ -38,6 +52,10 @@ public class WalletPresenterTest {
         Assert.assertEquals("Η κατάθεση έγινε!", view.toastMsg);
     }
 
+    /**
+     * Ελέγχει την επιτυχή ανάληψη (Withdraw).
+     * Επιβεβαιώνει ότι το υπόλοιπο μειώνεται σωστά όταν υπάρχει επάρκεια χρημάτων.
+     */
     @Test
     public void testWithdrawSuccess() {
         presenter.withdraw("10");
@@ -46,6 +64,11 @@ public class WalletPresenterTest {
         Assert.assertEquals("Η ανάληψη ολοκληρώθηκε!", view.toastMsg);
     }
 
+    /**
+     * Ελέγχει την αποτυχία ανάληψης λόγω ανεπαρκούς υπολοίπου.
+     * Επιβεβαιώνει ότι αν ζητηθεί ποσό μεγαλύτερο από το διαθέσιμο,
+     * το υπόλοιπο παραμένει αμετάβλητο και εμφανίζεται μήνυμα σφάλματος.
+     */
     @Test
     public void testWithdrawFailure() {
         presenter.withdraw("100"); // Έχει μόνο 50
@@ -54,17 +77,5 @@ public class WalletPresenterTest {
     }
 
     // --- Stub View ---
-    private static class WalletViewStub implements WalletView {
-        String toastMsg = "";
 
-        @Override
-        public void setBalance(String amount) {
-            // Δεν χρειάζεται έλεγχος εδώ για τη λογική του Presenter στα συγκεκριμένα tests
-        }
-
-        @Override
-        public void showToast(String message) {
-            toastMsg = message;
-        }
-    }
 }

@@ -12,7 +12,7 @@
 ### Διαγράμματα Ακολουθίας (Sequence Diagrams)
 Ακολουθούν τα διαγράμματα ακολουθίας που περιγράφουν τη ροή πληροφορίας και τις αλληλεπιδράσεις για τις κύριες λειτουργίες του συστήματος.
 
-![UML](docs/markdown/uml/requirements/R4RegisterPresenterSequence.png)
+![UML](docs/markdown/uml/requirements/R4_RegisterPresenterSequence.png)
 
 ---
 

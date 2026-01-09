@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>8</zoom_level>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>152</x>
+      <y>224</y>
+      <w>736</w>
+      <h>432</h>
+    </coordinates>
+    <panel_attributes>view</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>184</x>
+      <y>256</y>
+      <w>656</w>
+      <h>376</h>
+    </coordinates>
+    <panel_attributes>register</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>888</x>
+      <y>736</y>
+      <w>480</w>
+      <h>376</h>
+    </coordinates>
+    <panel_attributes>dao</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>336</x>
+      <y>808</y>
+      <w>312</w>
+      <h>248</h>
+    </coordinates>
+    <panel_attributes>memorydao</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>960</x>
+      <y>136</y>
+      <w>1072</w>
+      <h>584</h>
+    </coordinates>
+    <panel_attributes>domain</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>520</x>
+      <y>488</y>
+      <w>208</w>
+      <h>104</h>
+    </coordinates>
+    <panel_attributes>RegisterViewModel
+--
+- presenter : RegisterPresenter
+--
++ RegisterViewModel()
++ getPresenter() : RegisterPresenter</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>200</x>
+      <y>320</y>
+      <w>232</w>
+      <h>96</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+RegisterView
+--
++ showSuccessMessage(message : String)
++ showError(message : String)
++ finishActivity()
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>216</x>
+      <y>488</y>
+      <w>240</w>
+      <h>104</h>
+    </coordinates>
+    <panel_attributes>RegisterActivity
+--
+- viewModel : RegisterViewModel
+- presenter : RegisterPresenter 
+--
++ showSuccessMessage(message : String)
++ showError(message : String)
++ finishActivity()
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>464</x>
+      <y>296</y>
+      <w>360</w>
+      <h>136</h>
+    </coordinates>
+    <panel_attributes>RegisterPresenter
+--
+- view : RegisterView
+- customerDAO : CustomerDAO 
+--
++ RegisterPresenter()
++ setView(view : RegisterView) 
++ signUp(name : String, surname : String, phone : String,
+email : String, street : String, num : String, city : String, zip : String,
+username : String, password : String, confirmPassword : String)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1048</x>
+      <y>992</y>
+      <w>264</w>
+      <h>72</h>
+    </coordinates>
+    <panel_attributes>CustomerDAO
+--
+
+--
+~ findByUsername(username : String) : Customer</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>360</x>
+      <y>880</y>
+      <w>264</w>
+      <h>112</h>
+    </coordinates>
+    <panel_attributes>MemoryCustomerDAO
+--
+_#entities : List&lt;Customer&gt;_
+--
++ save(entity : Customer)
++ void delete (entity : Customer)
++ findAll() : List&lt;Customer&gt;
++ findByUsername(username : String) : Customer</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1064</x>
+      <y>792</y>
+      <w>136</w>
+      <h>112</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+DAO
+--
+
+--
+~ save(entity : T)
+~ void delete (entity : T)
+~ findAll() : List&lt;T&gt;
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1112</x>
+      <y>896</y>
+      <w>24</w>
+      <h>112</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;120.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>616</x>
+      <y>944</y>
+      <w>448</w>
+      <h>104</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>540.0;110.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>640</x>
+      <y>912</y>
+      <w>264</w>
+      <h>32</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>310.0;20.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>968</x>
+      <y>216</y>
+      <w>344</w>
+      <h>224</h>
+    </coordinates>
+    <panel_attributes>Customer
+--
+- address : Address
+- reservationList : List&lt;Reservation&gt;
+- eventList : List&lt;Event&gt;
+- digitalWallet : DigitalWallet
+--
++ Customer(username : String, password : String, email : String,
+full_name : String, address : Address)
++ getAddress() : Address
++ setAddress(address : Address)
++ getEventList() : List&lt;Event&gt;
++ setEventList(eventList : List&lt;Event&gt;)
++ getReservationList() : List&lt;Reservation&gt;
++ setReservationList(reservationList : List&lt;Reservation&gt;)
++ getDigitalWallet() : DigitalWallet
++ setDigitalWallet(digitalWallet : DigitalWallet)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>304</x>
+      <y>408</y>
+      <w>24</w>
+      <h>96</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;100.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>448</x>
+      <y>544</y>
+      <w>88</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>90.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>608</x>
+      <y>424</y>
+      <w>24</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;80.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>424</x>
+      <y>368</y>
+      <w>56</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;50.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>384</x>
+      <y>424</y>
+      <w>96</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>100.0;10.0;10.0;80.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>792</x>
+      <y>424</y>
+      <w>272</w>
+      <h>584</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>320.0;710.0;20.0;470.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>848</x>
+      <y>648</y>
+      <w>64</w>
+      <h>104</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>60.0;110.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>816</x>
+      <y>328</y>
+      <w>168</w>
+      <h>96</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>190.0;10.0;10.0;100.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1240</x>
+      <y>432</y>
+      <w>88</w>
+      <h>576</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>80.0;10.0;90.0;610.0;10.0;700.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1144</x>
+      <y>712</y>
+      <w>24</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1024</x>
+      <y>520</y>
+      <w>248</w>
+      <h>136</h>
+    </coordinates>
+    <panel_attributes>DigitalWallet
+--
+- balance : double
+- transactionList : List&lt;Transaction&gt;
+--
++ DigitalWallet()
++ deposit(amount : double)
++ withdraw(amount : double) 
++ getBalance() : double
++ getTransactionList() : List&lt;Transaction&gt;</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1368</x>
+      <y>488</y>
+      <w>376</w>
+      <h>224</h>
+    </coordinates>
+    <panel_attributes>Event
+--
+- store : Store
+- title : String
+- requirements : String
+- description : String
+- date : LocalDateTime
+- hour : String
+- customerList : List&lt;Customer&gt;
+--
++ Event(title : String, requirements : String,
+description : String, date : LocalDateTime, hour : String,store : Store)
++ addCustomer(customer : Customer) 
++ getTitle() : String
++ setTitle(title : String)
++ getCustomerList() : List&lt;Customer&gt;</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1416</x>
+      <y>192</y>
+      <w>280</w>
+      <h>256</h>
+    </coordinates>
+    <panel_attributes>Address
+--
+- street : String
+- number : int
+- city : String
+- zip_code : String
+--
++ Address(street : String, number : int, city : String,
+zip_code : String)
++ getStreet() : String
++ setStreet(street : String)
++ getNumber() : int
++ setNumber(number : int)
++ getCity() : String
++ setCity(city : String)
++ getZip_code() : String
++ setZip_code(zip_code : String)
++ equals(o : Object) : boolean
++ hashCode() : int</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1304</x>
+      <y>280</y>
+      <w>128</w>
+      <h>48</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m2=1</panel_attributes>
+    <additional_attributes>10.0;40.0;140.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1128</x>
+      <y>432</y>
+      <w>32</w>
+      <h>104</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m2=1</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;110.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>808</x>
+      <y>96</y>
+      <w>680</w>
+      <h>256</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>830.0;120.0;830.0;10.0;140.0;10.0;10.0;300.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1712</x>
+      <y>208</y>
+      <w>272</w>
+      <h>200</h>
+    </coordinates>
+    <panel_attributes>Reservation
+--
+- date : LocalDateTime
+- duration : int 
+- Pc : PC
+--
++ getPc() : PC
++ setPc()
++ Resevation(date : LocalDateTime , 
+duration : int , Pc : PC)
++ getDate() : LocalDateTime
++ setDate(date :LocalDateTime)
++ getDuration() : int
++ setDuration(duration : int)
++ getTotalPrice() : double</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1304</x>
+      <y>384</y>
+      <w>152</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>170.0;130.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1304</x>
+      <y>160</y>
+      <w>480</w>
+      <h>104</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>580.0;60.0;580.0;10.0;40.0;10.0;10.0;110.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>880</x>
+      <y>464</y>
+      <w>96</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>100.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+</diagram>

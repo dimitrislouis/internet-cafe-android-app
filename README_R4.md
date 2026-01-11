@@ -7,12 +7,17 @@
 Τα διαγράμματα κλάσεων αποτυπώνουν την αρχιτεκτονική του συστήματος, συμπεριλαμβανομένων των κλάσεων που διαχειρίζονται τη διεπαφή χρήστη (User Interface) και την επικοινωνία με εξωτερικές πηγές δεδομένων (External Data Sources).
 
 ![UML](docs/markdown/uml/requirements/R4_Class_1.png)
+
 ![UML](docs/markdown/uml/requirements/R4_Class_2.png)
+
+![UML](docs/markdown/uml/requirements/R4_Class_3.png)
 
 ### Διαγράμματα Ακολουθίας (Sequence Diagrams)
 Ακολουθούν τα διαγράμματα ακολουθίας που περιγράφουν τη ροή πληροφορίας και τις αλληλεπιδράσεις για τις κύριες λειτουργίες του συστήματος.
 
 ![UML](docs/markdown/uml/requirements/R4_RegisterPresenterSequence.png)
+
+![UML](docs/markdown/uml/requirements/R4_LoginPresenterSequence.png)
 
 ---
 

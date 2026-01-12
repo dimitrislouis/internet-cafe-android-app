@@ -19,6 +19,8 @@
 
 ![UML](docs/markdown/uml/requirements/R4_LoginPresenterSequence.png)
 
+![UML](docs/markdown/uml/requirements/R4_ReservationPresenterSequence.png)
+
 ---
 
 ## 4.5. Αναφορές Κάλυψης Κώδικα (Coverage Report)
